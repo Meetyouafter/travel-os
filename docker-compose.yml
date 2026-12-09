@@ -1,8 +1,26 @@
 name: travel-os
 
 services:
+  frontend:
+    container_name: frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+
   backend:
     container_name: backend
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?sslmode=disable
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -10,6 +28,9 @@ services:
       - .env
     ports:
       - "8080:8080"
+    volumes:
+      - ./backend:/app
+      - /app/tmp
     depends_on:
       db:
         condition: service_healthy

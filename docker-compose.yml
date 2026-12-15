@@ -20,7 +20,7 @@ services:
   backend:
     container_name: backend
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?sslmode=disable
+      DATABASE_URL: ${DATABASE_URL}
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -52,6 +52,21 @@ services:
       timeout: 5s
       retries: 15
       start_period: 10s
+
+  migrate:
+    image: migrate/migrate
+    volumes:
+      - ./backend/internal/migrations:/migrations:ro
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+    command:
+      - "-path"
+      - "/migrations"
+      - "-database"
+      - "${DATABASE_URL}"
+      - "up"
+    depends_on:
+      - db
 
 volumes:
   travel_os_postgres_data:

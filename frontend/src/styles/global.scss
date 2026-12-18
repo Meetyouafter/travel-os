@@ -1,0 +1,17 @@
+@use 'normalize';
+@use 'colors';
+@use 'mixins';
+
+@include colors.color-tokens;
+
+body {
+  @include mixins.font-ui;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1 {
+  @include mixins.heading-page;
+}

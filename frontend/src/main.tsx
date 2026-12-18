@@ -3,7 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
 
 import { store } from './app/store';
-import App from './app/App.tsx'
+import { router } from './router/router.tsx';
+import { RouterProvider } from 'react-router-dom';
+import './styles/index.scss';
 
 const root = document.getElementById('root')
 
@@ -14,7 +16,7 @@ if (!root) {
 createRoot(root).render(
   <StrictMode>
     <Provider store={store}>
-      <App />
+      <RouterProvider router={router} />
     </Provider>
   </StrictMode>,
 );

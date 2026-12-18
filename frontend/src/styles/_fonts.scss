@@ -1,0 +1,20 @@
+$font-ui: 'Golos Text', Tahoma, 'Segoe UI', Arial, sans-serif;
+$font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+@mixin font-faces($golos-src, $playfair-src) {
+  @font-face {
+    font-family: 'Golos Text';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url($golos-src) format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Playfair Display';
+    font-style: italic;
+    font-weight: 800;
+    font-display: swap;
+    src: url($playfair-src) format('woff2');
+  }
+}

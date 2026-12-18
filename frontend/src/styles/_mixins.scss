@@ -1,0 +1,57 @@
+@use 'fonts';
+
+@mixin font-ui($size: 1rem, $weight: 400, $line-height: 1.5) {
+  font-family: fonts.$font-ui;
+  font-size: $size;
+  font-weight: $weight;
+  font-style: normal;
+  line-height: $line-height;
+  letter-spacing: normal;
+}
+
+@mixin font-display($size, $tracking: -0.04em) {
+  font-family: fonts.$font-display;
+  font-size: $size;
+  font-weight: 800;
+  font-style: italic;
+  font-synthesis: none;
+  line-height: 1.06;
+  letter-spacing: $tracking;
+  overflow-wrap: anywhere;
+}
+
+@mixin heading-page {
+  @include font-display(clamp(2.375rem, 1.75rem + 2.5vw, 4.375rem), -0.055em);
+  color: var(--primary);
+}
+
+@mixin heading-trip {
+  @include font-display(clamp(1.5rem, 1.25rem + 1vw, 2.375rem));
+  color: var(--text);
+}
+
+@mixin heading-form {
+  @include font-display(clamp(1.6875rem, 1.375rem + 1.25vw, 2.5rem));
+  color: var(--text);
+}
+
+@mixin heading-section {
+  @include font-ui(clamp(0.9375rem, 0.875rem + 0.25vw, 1.125rem), 650, 1.4);
+}
+
+@mixin trip-list-title {
+  @include font-ui(1rem, 650, 1.3);
+
+  @media (max-width: 700px) {
+    font-size: 0.875rem;
+  }
+}
+
+@mixin text-meta {
+  @include font-ui(0.875rem, 400, 1.5);
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin text-caption {
+  @include font-ui(0.75rem, 400, 1.5);
+}

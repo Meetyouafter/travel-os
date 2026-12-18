@@ -19,6 +19,7 @@ func main() {
 	usersHandler := users.NewHandler(usersServise)
 
 	http.HandleFunc("GET /api/users", usersHandler.GetAll)
+	http.HandleFunc("GET /api/users/{id}", usersHandler.GetByID)
 
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }

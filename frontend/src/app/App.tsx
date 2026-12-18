@@ -1,7 +1,8 @@
-import { useGetUsersQuery } from "../api/usersApi"
+import { useGetUserQuery, useGetUsersQuery } from "../api/usersApi"
 
 const App = () => {
     useGetUsersQuery()
+    useGetUserQuery()
 
     return (
         <p>App2</p>

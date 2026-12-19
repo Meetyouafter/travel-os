@@ -1,5 +1,6 @@
-import { baseApi } from '../../shared/api/baseApi';
-import type { User } from '../../shared/interfaces/user';
+import { baseApi } from '@shared/api/baseApi';
+
+import type { User } from '../model';
 
 export const usersApi = baseApi.injectEndpoints({
   endpoints: (build) => ({

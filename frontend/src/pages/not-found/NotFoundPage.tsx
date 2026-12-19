@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import ErrorPageLayout from '../../shared/ui/ErrorPageLayout/ErrorPageLayout';
-import BoardingPass from './BoardingPass/BoardingPass';
+import ErrorPageLayout from '@shared/ui/ErrorPageLayout/ErrorPageLayout';
 
 import styles from './NotFoundPage.module.scss';
+
+import BoardingPass from './BoardingPass/BoardingPass';
 
 const NotFoundPage = () => {
   const { t } = useTranslation();

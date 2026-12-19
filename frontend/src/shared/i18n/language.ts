@@ -1,5 +1,5 @@
-import { DEFAULT_SETTINGS } from '@constants';
-import type { Language } from '@interfaces';
+import { DEFAULT_SETTINGS } from '@shared/config';
+import type { Language } from '@shared/interfaces';
 
 export const normalizeLanguage = (value: string | null): Language | null => {
   const language = value?.toLowerCase().split('-')[0];

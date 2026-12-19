@@ -1,10 +1,10 @@
 import { Trans, useTranslation } from 'react-i18next';
 
+import styles from './SailingStage.module.scss';
+
 import LoadingStatus from '../LoadingStatus/LoadingStatus';
 import MoonReflection from '../MoonReflection/MoonReflection';
 import OceanMountains from '../OceanMountains/OceanMountains';
-
-import styles from './SailingStage.module.scss';
 
 const SailingStage = () => {
   const { t } = useTranslation();

@@ -1,6 +1,6 @@
 import 'i18next';
 
-import type { Translations } from '@interfaces';
+import type { Translations } from '@shared/interfaces';
 
 declare module 'i18next' {
   interface CustomTypeOptions {

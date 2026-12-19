@@ -1,10 +1,10 @@
 import { createBrowserRouter } from "react-router-dom";
 
-import HomePage from "../pages/home/HomePage";
-import Loader from "../pages/loader/Loader";
-import NotFoundPage from "../pages/not-found/NotFoundPage";
-import ServiceErrorPage from "../pages/service-error/ServiceErrorPage";
-import UsersPage from "../pages/users/UsersPage";
+import HomePage from '@pages/home';
+import Loader from '@pages/loader';
+import NotFoundPage from '@pages/not-found';
+import ServiceErrorPage from '@pages/service-error';
+import UsersPage from '@pages/users';
 
 export const router = createBrowserRouter([
   {

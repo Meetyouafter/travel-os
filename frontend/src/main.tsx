@@ -4,12 +4,12 @@ import { I18nextProvider } from 'react-i18next';
 import { Provider } from 'react-redux';
 import { RouterProvider } from 'react-router-dom';
 
-import { router } from './app/router';
-import { store } from './app/store';
-import { i18n, i18nReady } from './shared/i18n';
-import { ThemeProvider } from './shared/theme/ThemeProvider.tsx';
+import { router } from '@app/router';
+import { store } from '@app/store';
+import { i18n, i18nReady } from '@shared/i18n';
+import { ThemeProvider } from '@shared/theme/ThemeProvider.tsx';
 
-import './styles/index.scss';
+import '@shared/styles/index.scss';
 
 const root = document.getElementById('root');
 

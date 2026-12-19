@@ -1,7 +1,8 @@
-import { DEFAULT_SETTINGS, THEME_STORAGE_KEY } from '@constants';
-import type { Theme } from '@interfaces';
 import type { ReactNode } from 'react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+
+import { DEFAULT_SETTINGS, THEME_STORAGE_KEY } from '@shared/config';
+import type { Theme } from '@shared/interfaces';
 
 import { localStorageHelper } from '../utils/localStorageHelper';
 import { ThemeContext } from './ThemeContext';

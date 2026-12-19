@@ -1,7 +1,8 @@
-import { DEFAULT_SETTINGS, SUPPORTED_LANGUAGES } from '@constants';
-import type { Translations } from '@interfaces';
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
+
+import { DEFAULT_SETTINGS, SUPPORTED_LANGUAGES } from '@shared/config';
+import type { Translations } from '@shared/interfaces';
 
 import { normalizeLanguage } from './language';
 import en from './locales/en.json';

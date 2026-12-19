@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useTheme } from '../../shared/theme/useTheme';
+import { useTheme } from '@shared/theme/useTheme';
+
+import styles from './Loader.module.scss';
+
 import NightSky from './Scene/NightSky/NightSky';
 import SailingStage from './Scene/SailingStage/SailingStage';
 import Seagulls from './Scene/Seagulls/Seagulls';
-
-import styles from './Loader.module.scss';
 
 const Loader = () => {
   const { t } = useTranslation();

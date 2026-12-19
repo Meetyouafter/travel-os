@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import ErrorPageLayout from '../../shared/ui/ErrorPageLayout/ErrorPageLayout';
-import DepartureBoard from './DepartureBoard/DepartureBoard';
+import ErrorPageLayout from '@shared/ui/ErrorPageLayout/ErrorPageLayout';
 
 import styles from './ServiceErrorPage.module.scss';
+
+import DepartureBoard from './DepartureBoard/DepartureBoard';
 
 const ServiceErrorPage = () => {
   const { t } = useTranslation();

@@ -1,5 +1,4 @@
 export type { Language, Translations } from './i18n';
-
 export type Theme = 'light' | 'dark';
 
 export interface ThemeContextValue {

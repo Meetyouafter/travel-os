@@ -1,0 +1,97 @@
+@property --ocean-wave { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+
+  .ocean-stage {
+    position: relative; z-index: 1; display: flex; flex-direction: column;
+    min-height: 0; flex: 1; overflow: hidden;
+    animation: ocean-wave-cycle 5s ease-in-out infinite;
+  }
+  .ocean-copy {
+    position: relative; z-index: 2; width: 100%; text-align: left;
+    padding: clamp(24px, 5dvh, 64px) var(--loader-inline-padding) 0;
+    .eyebrow { font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--scene-muted); margin: 0 0 16px; text-transform: uppercase; }
+    h1 { margin: 0; font: italic 800 clamp(40px, 5.2vw, 70px)/1.06 'Playfair Display', Georgia, 'Times New Roman', serif; letter-spacing: -.04em; color: var(--scene-text); overflow-wrap: anywhere; max-width: 720px; }
+    h1 em { font: inherit; color: inherit; }
+    > p:last-child { font-size: 16px; line-height: 1.5; color: var(--scene-muted); margin: 20px 0 0; }
+    @media (max-width: 700px) {
+      padding-top: 28px;
+      h1 { font-size: clamp(38px, 7vw, 52px); max-width: 100%; }
+      .eyebrow { font-size: 12px; }
+      > p:last-child { font-size: 14px; margin: 16px 0 0; }
+    }
+    @media (max-height: 500px) and (min-width: 701px) { padding-top: 20px; h1 { font-size: 40px; } }
+  }
+  .ocean-water { background: var(--water-background); }
+  .sailing-ship { filter: var(--ship-filter, none); }
+  .ocean-status {
+    position: absolute; display: flex; justify-content: space-between; gap: 16px; z-index: 3;
+    > span { font-size: 12px; line-height: 1.5; color: #f1f2f3; text-transform: uppercase; }
+  }
+  .sailing-vessel { translate: calc(var(--ocean-wave) * 5px) calc(var(--ocean-wave) * -3px); }
+  .sailing-ship { transform: rotate(calc(var(--ocean-wave) * 4deg)); }
+  @keyframes ocean-wave-cycle { 0%,100% { --ocean-wave: -1; } 50% { --ocean-wave: 1; } }
+  .sailing-landscape {
+    --ship-size:clamp(260px,28vw,400px);
+    position:relative;
+    isolation:isolate;
+    flex:1 0 auto;
+    min-height:400px;
+  }
+  .ocean-water {
+    position:absolute;
+    inset:auto 0 0;
+    width:100%;
+    height:var(--water-height);
+    border-radius:0;
+    transform:none;
+    animation:none;
+    overflow:hidden;
+  }
+  .sailing-water-lines {
+    display:block;
+    width:100%;
+    height:100%;
+    stroke:#d4eadb;
+    stroke-width:1;
+    transform:translateY(calc(var(--ocean-wave) * 2px));
+  }
+  .sailing-vessel {
+    position:absolute;
+    z-index:2;
+    right:clamp(20px,12vw,180px);
+    bottom:calc(var(--water-height) * .6);
+    width:var(--ship-size);
+    aspect-ratio:300 / 260;
+    pointer-events:none;
+  }
+  .sailing-ship {
+    position:relative;
+    display:block;
+    width:100%;
+    height:100%;
+    transform-origin:50% 88%;
+  }
+  .sailing-reflection {
+    position:absolute;
+    top:89%;
+    left:0;
+    width:100%;
+    height:clamp(48px,8vw,85px);
+  }
+  .ocean-status {
+    left:var(--loader-inline-padding);
+    right:var(--loader-inline-padding);
+    bottom:20px;
+    flex-direction:row;
+    align-items:center;
+  }
+  @media(max-width:700px){
+    .sailing-landscape {--ship-size:clamp(230px,62vw,320px);min-height:380px}
+    .ocean-status {bottom:16px}
+    .ocean-status>span {display:none}
+    .sailing-vessel {right:6%}
+  }
+
+  @media(max-height:500px) and (min-width:701px){
+    .sailing-landscape {--ship-size:230px;min-height:300px}
+  }

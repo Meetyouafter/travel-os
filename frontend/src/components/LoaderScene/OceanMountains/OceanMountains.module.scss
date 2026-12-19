@@ -1,0 +1,14 @@
+  .ocean-mountains {
+    left:0;
+    bottom:calc(var(--water-height) - 6px);
+    width:54.6%;
+    height:auto;
+    aspect-ratio:1300 / 462;
+    overflow:visible;
+  }
+  .ocean-mountains {
+    position: absolute;
+    pointer-events: none;
+    filter: var(--mountain-filter, none);
+  }
+  @media(max-width:700px){.ocean-mountains {left:-12%;width:100%}}

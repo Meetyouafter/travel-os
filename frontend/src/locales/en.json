@@ -1,0 +1,32 @@
+{
+  "common": {
+    "appName": "Travel OS"
+  },
+  "brand": {
+    "homeLink": "Travel OS — home",
+    "prefix": "travel",
+    "suffix": "os"
+  },
+  "language": {
+    "label": "Interface language",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "theme": {
+    "dark": "Dark theme",
+    "light": "Light theme",
+    "enableDark": "Switch to dark theme",
+    "enableLight": "Switch to light theme"
+  },
+  "loader": {
+    "eyebrow": "There is no need to rush",
+    "title": "Catch<br/><em>a fair wind.</em>",
+    "description": "Your next shore is getting closer.",
+    "status": "Charting your route",
+    "announcement": ". Loading page.",
+    "footer": "Breathe in. Breathe out. Explore."
+  },
+  "users": {
+    "title": "Users"
+  }
+}

@@ -1,4 +1,4 @@
-import { THEME_STORAGE_KEY } from '@constants';
+import { DEFAULT_SETTINGS, THEME_STORAGE_KEY } from '@constants';
 import type { Theme } from '@interfaces';
 import type { ReactNode } from 'react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
@@ -6,9 +6,9 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'reac
 import { localStorageHelper } from '../utils/localStorageHelper';
 import { ThemeContext } from './ThemeContext';
 
-export const getInitialTheme = (): Theme => {
+const getInitialTheme = (): Theme => {
   const storedTheme = localStorageHelper.getValue(THEME_STORAGE_KEY);
-  return storedTheme === 'dark' ? 'dark' : 'light';
+  return storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : DEFAULT_SETTINGS.theme;
 };
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {

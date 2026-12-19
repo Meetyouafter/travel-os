@@ -1,5 +1,5 @@
-import { baseApi } from './baseApi';
 import type { User } from '../interfaces/user';
+import { baseApi } from './baseApi';
 
 export const usersApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
@@ -7,8 +7,8 @@ export const usersApi = baseApi.injectEndpoints({
       query: () => '/users',
     }),
     getUser: build.query<User, void>({
-      query: (id) => `/users/${id}`
-    })
+      query: (id) => `/users/${id}`,
+    }),
   }),
 });
 

@@ -1,0 +1,70 @@
+.loader-page {
+  --loader-inline-padding: 32px;
+  --water-height: clamp(170px, 30dvh, 320px);
+  --scene-text: var(--text);
+  --scene-muted: var(--muted);
+  --loader-sky: linear-gradient(#e9eadb, #f9dfbc 70%);
+  --water-background: linear-gradient(#7bb5ad, #327b80 65%, #20565f);
+  --reflection-color: #f4dfb1;
+  --gull-body: #edf0e7;
+  --gull-wing: #b6c4bf;
+  --gull-far-wing: #8c9f9e;
+  --gull-wing-tip: #3a535c;
+  --gull-beak: #b9955d;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  font-family: 'Golos Text', Tahoma, 'Segoe UI', Arial, sans-serif;
+  font-synthesis: none;
+  color: var(--text);
+  background: var(--loader-sky, var(--bg));
+
+  * { box-sizing: border-box; }
+  .ocean-sky { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .ocean-sun {
+    position: absolute;
+    top: clamp(100px, 18dvh, 180px);
+    right: clamp(24px, 10vw, 160px);
+    width: clamp(80px, 10vw, 125px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  &[data-theme='dark'] {
+    --scene-text: var(--primary);
+    --scene-muted: #c0ccd6;
+    --loader-sky: radial-gradient(ellipse at 79% 31%, #2d435944, transparent 42%), linear-gradient(#0b1528, #172b43 65%, #314859);
+    --water-background: linear-gradient(#3a6470, #204857 65%, #102d40);
+    --reflection-color: #e1eadc;
+    --mountain-filter: brightness(.43) saturate(.65) hue-rotate(15deg);
+    --ship-filter: brightness(.8) saturate(.65) drop-shadow(-2px -2px 2px #dce7ed22);
+
+    --gull-body: var(--text);
+    --gull-wing: var(--muted);
+    --gull-far-wing: #8c9ca5;
+    --gull-wing-tip: #626e7b;
+  }
+  @media (max-width: 700px) {
+    --loader-inline-padding: 16px;
+    --water-height: clamp(160px, 28dvh, 260px);
+  }
+  @media (max-height: 500px) and (min-width: 701px) { --water-height: 150px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+.loader-page .ocean-sun {
+  background: #f1ad6c;
+  box-shadow: 0 0 70px #efb16b44;
+  animation: sunset-breathe 8s ease-in-out infinite;
+}
+
+@keyframes sunset-breathe {
+  0%, 100% { box-shadow: 0 0 70px #efb16b44; }
+  50% { box-shadow: 0 0 110px #efb16b66; }
+}

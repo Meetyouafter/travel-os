@@ -1,0 +1,19 @@
+  .ocean-moon-reflection {
+    display:block;
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+  }
+  .moon-glint {
+    fill:var(--reflection-color);
+    opacity:var(--glint-opacity);
+    animation:ocean-moon-glint var(--glint-duration) ease-in-out var(--glint-delay) infinite;
+  }
+  @keyframes ocean-moon-glint {
+    0%,100%{opacity:calc(var(--glint-opacity) * .3)}
+    38%{opacity:var(--glint-opacity)}
+    72%{opacity:calc(var(--glint-opacity) * .55)}
+  }
+

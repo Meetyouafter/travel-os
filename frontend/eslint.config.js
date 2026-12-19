@@ -18,6 +18,7 @@ export default defineConfig([
     },
     rules: {
       '@stylistic/comma-dangle': ['error', 'always-multiline'],
+      '@stylistic/no-multiple-empty-lines': ['error', { max: 1, maxEOF: 1 }],
       '@stylistic/semi': ['error', 'always'],
       'simple-import-sort/imports': ['error', {
         groups: [

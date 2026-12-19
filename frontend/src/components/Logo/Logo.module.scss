@@ -1,0 +1,31 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 31px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary-text);
+    font-size: 25px;
+  }
+
+  &__os { font-weight: 500; }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 700px) { font-size: 23px; }
+}

@@ -1,0 +1,42 @@
+  .seagull-flock {
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .flying-gull {
+    position:absolute;
+    left:100%;
+    top:18%;
+    width:62px;
+    animation:gull-crossing 32s linear infinite;
+    animation-delay:-9s;
+    will-change:transform;
+  }
+  .flying-gull svg {display:block;width:100%;overflow:visible;}
+  .flying-gull-1 {top:25%;width:43px;opacity:.8;animation-duration:38s;animation-delay:-16s;}
+  .flying-gull-2 {top:12%;width:32px;opacity:.65;animation-duration:44s;animation-delay:-12s;}
+  .gull-near-wing,.gull-far-wing {transform-origin:53px 33px;animation:gull-wingbeat 2.8s ease-in-out infinite;}
+  .gull-far-wing {animation-name:gull-far-wingbeat;}
+  .flying-gull-1 .gull-near-wing,.flying-gull-1 .gull-far-wing {animation-delay:-.9s;animation-duration:3.2s;}
+  .flying-gull-2 .gull-near-wing,.flying-gull-2 .gull-far-wing {animation-delay:-1.6s;animation-duration:3.7s;}
+  /* Reset only after the bird has left the opposite edge of the viewport. */
+  @keyframes gull-crossing {
+    0% {transform:translate(100px,0)}
+    25% {transform:translate(calc(-25vw + 50px),-12px)}
+    50% {transform:translate(-50vw,3px)}
+    75% {transform:translate(calc(-75vw - 50px),-8px)}
+    100% {transform:translate(calc(-100vw - 100px),-20px)}
+  }
+  @keyframes gull-wingbeat {
+    0%,35%,100% {transform:rotate(-5deg) scaleY(1)}
+    52% {transform:rotate(12deg) scaleY(-.55)}
+    70% {transform:rotate(-9deg) scaleY(.95)}
+  }
+  @keyframes gull-far-wingbeat {
+    0%,35%,100% {transform:rotate(3deg) scaleY(.85)}
+    52% {transform:rotate(-8deg) scaleY(-.7)}
+    70% {transform:rotate(7deg) scaleY(1)}
+  }
+  @media(max-width:600px){.flying-gull{top:43%;width:48px}.flying-gull-1{top:47%;width:34px}.flying-gull-2{top:40%;width:27px}}
+  @media(prefers-reduced-motion:reduce){.seagull-flock .flying-gull{animation:none;left:64%;transform:none;will-change:auto}.seagull-flock .flying-gull-1{left:78%}.seagull-flock .flying-gull-2{left:88%}.seagull-flock *{animation:none!important}}

@@ -1,0 +1,32 @@
+{
+  "common": {
+    "appName": "Travel OS"
+  },
+  "brand": {
+    "homeLink": "Travel OS — главная",
+    "prefix": "travel",
+    "suffix": "os"
+  },
+  "language": {
+    "label": "Язык интерфейса",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "theme": {
+    "dark": "Тёмная тема",
+    "light": "Светлая тема",
+    "enableDark": "Включить тёмную тему",
+    "enableLight": "Включить светлую тему"
+  },
+  "loader": {
+    "eyebrow": "Можно никуда не спешить",
+    "title": "Ловите<br/><em>попутный ветер</em>",
+    "description": "Ваш следующий берег уже ближе",
+    "status": "Прокладываем маршрут",
+    "announcement": ". Загрузка страницы.",
+    "footer": "Вдох. Выдох. Путешествие."
+  },
+  "users": {
+    "title": "Пользователи"
+  }
+}

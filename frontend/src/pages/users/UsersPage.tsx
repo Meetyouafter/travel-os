@@ -1,6 +1,12 @@
+import { useTranslation } from 'react-i18next';
+
 const UsersPage = () => {
+  const { t } = useTranslation();
+
   return (
-    <p>Пользователи</p>
+    <main>
+      <p>{t('users.title')}</p>
+    </main>
   );
 };
 

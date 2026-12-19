@@ -1,3 +1,4 @@
+export type { Language, Translations } from './i18n';
 export type { User, UserDetailsResponse, UserListItem } from './user';
 
 export type Theme = 'light' | 'dark';

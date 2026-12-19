@@ -11,7 +11,7 @@ const NotFoundMessage = () => {
       <h1>{t('notFound.title')}</h1>
       <p>{t('notFound.description')}</p>
       <Link to="/" className={styles.homeLink}>
-        {t('notFound.home')}
+        {t('common.goHome')}
         <span aria-hidden="true">→</span>
       </Link>
     </div>

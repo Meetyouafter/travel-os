@@ -1,6 +1,7 @@
 {
   "common": {
-    "appName": "Travel OS"
+    "appName": "Travel OS",
+    "goHome": "Back to home"
   },
   "brand": {
     "homeLink": "Travel OS — home",
@@ -29,7 +30,6 @@
   "notFound": {
     "title": "Page not found",
     "description": "Looks like this route ends here.",
-    "home": "Back to home",
     "ticketType": "Boarding pass",
     "from": "From",
     "fromName": "Home",
@@ -37,6 +37,15 @@
     "toName": "Unknown",
     "flight": "Flight",
     "status": "Route not found"
+  },
+  "serviceError": {
+    "title": "Couldn't load the page",
+    "description": "Something went wrong. Try loading this page again.",
+    "retry": "Try again",
+    "departures": "Departures",
+    "flight": "Flight",
+    "status": "Status",
+    "delayed": "Delayed"
   },
   "users": {
     "title": "Users"

@@ -1,6 +1,7 @@
 {
   "common": {
-    "appName": "Travel OS"
+    "appName": "Travel OS",
+    "goHome": "На главную"
   },
   "brand": {
     "homeLink": "Travel OS — главная",
@@ -29,7 +30,6 @@
   "notFound": {
     "title": "Страница не найдена",
     "description": "Похоже, маршрут оборвался.",
-    "home": "На главную",
     "ticketType": "Посадочный талон",
     "from": "Откуда",
     "fromName": "Главная",
@@ -37,6 +37,15 @@
     "toName": "Неизвестно",
     "flight": "Рейс",
     "status": "Маршрут не найден"
+  },
+  "serviceError": {
+    "title": "Не удалось загрузить страницу",
+    "description": "Возник временный сбой. Попробуйте загрузить страницу ещё раз.",
+    "retry": "Попробовать снова",
+    "departures": "Вылеты",
+    "flight": "Рейс",
+    "status": "Статус",
+    "delayed": "Задержан"
   },
   "users": {
     "title": "Пользователи"

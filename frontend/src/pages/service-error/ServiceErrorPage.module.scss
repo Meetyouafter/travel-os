@@ -1,0 +1,85 @@
+@use '../../styles/mixins';
+
+.page {
+  --page-start: #e8eee8;
+  --page-end: #f7d8b5;
+  --page-ink: #263d4b;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--page-ink);
+  background: linear-gradient(135deg, var(--page-start), var(--page-end));
+}
+
+:global([data-theme='dark']) .page {
+  --page-start: #0c1930;
+  --page-end: #263e55;
+  --page-ink: #f2f1e8;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 68px);
+  box-sizing: border-box;
+  width: min(100%, 1500px);
+  padding: clamp(24px, 5dvh, 60px) clamp(20px, 5vw, 72px);
+}
+
+.message h1 {
+  @include mixins.font-display(clamp(2.5rem, 5vw, 4.625rem), -.055em);
+  margin: 0;
+  color: inherit;
+  text-wrap: balance;
+}
+
+.message p {
+  margin: 14px 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 20px;
+}
+
+.retry {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--page-ink);
+  border-radius: 5px;
+  background: var(--page-ink);
+  color: var(--page-start);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover { box-shadow: 0 4px 12px #14263b38; }
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: .2em;
+}
+
+.retry:focus-visible, .home-link:focus-visible {
+  outline: 2px solid var(--page-ink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 860px) {
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 620px;
+  }
+}

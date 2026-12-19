@@ -26,6 +26,18 @@
     "announcement": ". Loading page.",
     "footer": "Breathe in. Breathe out. Explore."
   },
+  "notFound": {
+    "title": "Page not found",
+    "description": "Looks like this route ends here.",
+    "home": "Back to home",
+    "ticketType": "Boarding pass",
+    "from": "From",
+    "fromName": "Home",
+    "to": "To",
+    "toName": "Unknown",
+    "flight": "Flight",
+    "status": "Route not found"
+  },
   "users": {
     "title": "Users"
   }

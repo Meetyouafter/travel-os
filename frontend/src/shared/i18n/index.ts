@@ -3,9 +3,9 @@ import type { Translations } from '@interfaces';
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+import { normalizeLanguage } from './language';
 import en from './locales/en.json';
 import ru from './locales/ru.json';
-import { getInitialLanguage, normalizeLanguage } from './language';
 
 export const i18n = createInstance();
 
@@ -23,7 +23,9 @@ export const i18nReady = i18n.use(initReactI18next).init({
     ru: { translation: ru },
     en: { translation: en satisfies Translations },
   },
-  lng: getInitialLanguage(),
+  // TODO
+  lng: 'ru',
+  // lng: getInitialLanguage(),
   fallbackLng: DEFAULT_SETTINGS.language,
   supportedLngs: [...SUPPORTED_LANGUAGES],
   load: 'languageOnly',

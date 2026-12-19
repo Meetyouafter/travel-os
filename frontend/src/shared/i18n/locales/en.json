@@ -20,6 +20,7 @@
     "enableLight": "Switch to light theme"
   },
   "loader": {
+    "pauseAnimation": "Pause animation",
     "eyebrow": "There is no need to rush",
     "title": "Catch<br/><em>a fair wind.</em>",
     "description": "Your next shore is getting closer.",

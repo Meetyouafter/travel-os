@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 
-import { baseApi } from '../api/baseApi';
+import { baseApi } from '../shared/api/baseApi';
 
 export const store = configureStore({
   reducer: {

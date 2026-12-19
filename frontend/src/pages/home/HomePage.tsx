@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { useGetUsersQuery } from '../../api/usersApi';
+import { useGetUsersQuery } from '../../api/users/usersApi';
 
 const HomePage = () => {
   const { t } = useTranslation();

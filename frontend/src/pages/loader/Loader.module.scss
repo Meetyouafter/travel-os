@@ -25,6 +25,9 @@
   background: var(--loader-sky, var(--bg));
 
   * { box-sizing: border-box; }
+  &[data-paused='true'] {
+    *, *::before, *::after { animation-play-state: paused !important; }
+  }
   .ocean-sky { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
   .ocean-sun {
     position: absolute;
@@ -56,6 +59,29 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+}
+
+.pause {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  margin: 12px var(--loader-inline-padding) 0;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    background: var(--primary);
+    color: var(--primary-text);
+  }
+
+  &:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) { display: none; }
 }
 
 .loader-page .ocean-sun {

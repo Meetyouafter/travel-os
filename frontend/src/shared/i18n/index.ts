@@ -14,7 +14,6 @@ i18n.on('languageChanged', (value) => {
 
   if (typeof document !== 'undefined') {
     document.documentElement.lang = language;
-    document.title = i18n.t('common.appName');
   }
 });
 

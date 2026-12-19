@@ -4,7 +4,7 @@ export const baseApi = createApi({
   reducerPath: 'api',
 
   baseQuery: fetchBaseQuery({
-    baseUrl: 'api/',
+    baseUrl: '/api/',
   }),
 
   tagTypes: ['User'],

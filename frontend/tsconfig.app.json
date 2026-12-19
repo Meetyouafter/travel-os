@@ -8,6 +8,10 @@
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
     "moduleResolution": "bundler",
+    "paths": {
+      "@constants": ["./src/constants/index.ts"],
+      "@interfaces": ["./src/interfaces/index.ts"],
+    },
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",

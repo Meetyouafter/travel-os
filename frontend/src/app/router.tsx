@@ -1,11 +1,13 @@
 import { createBrowserRouter } from 'react-router-dom';
 
+import Loader from '@pages/loader';
 import ServiceErrorPage from '@pages/service-error';
 import { ROUTES } from '@shared/config';
 
 export const router = createBrowserRouter([
   {
     path: ROUTES.HOME,
+    hydrateFallbackElement: <Loader />,
     errorElement: <ServiceErrorPage />,
     children: [
       {
@@ -21,7 +23,7 @@ export const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import('@pages/register')).default }),
       },
       {
-        path: ROUTES.USER,
+        path: ROUTES.PROFILE,
         lazy: async () => ({ Component: (await import('@pages/user')).default }),
       },
       {
@@ -40,6 +42,7 @@ export const router = createBrowserRouter([
   },
   {
     path: ROUTES.ADMIN,
+    hydrateFallbackElement: <Loader />,
     errorElement: <ServiceErrorPage />,
     children: [
       {

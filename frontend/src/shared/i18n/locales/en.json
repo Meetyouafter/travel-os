@@ -88,14 +88,19 @@
       "directoryDescription": "Directory of registered accounts",
       "search": "Search users",
       "searchPlaceholder": "Search by username or email",
-      "searchHint": "Search will be available when user data is added.",
+      "searchHint": "Search is not available yet.",
       "username": "Username",
       "email": "Email",
       "registeredAt": "Registration date",
       "status": "Status",
       "emptyTitle": "Nothing here yet",
       "emptyDescription": "Registered users and their account information will appear here.",
-      "summary": "User data is not connected yet."
+      "summary": "Total users: {{count}}",
+      "loading": "Loading users…",
+      "errorTitle": "Could not load users",
+      "errorDescription": "Try sending the request again.",
+      "active": "Active",
+      "inactive": "Inactive"
     }
   },
   "user": {

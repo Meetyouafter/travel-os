@@ -4,7 +4,7 @@ export const ROUTES = {
   SIGNUP: '/signup',
   ADMIN: '/admin',
   ADMIN_USERS: '/admin/users',
-  USER: '/users/:id',
+  PROFILE: '/profile',
   LOADER: '/loader',
   SERVICE_ERROR: '/500',
   NOT_FOUND: '*',

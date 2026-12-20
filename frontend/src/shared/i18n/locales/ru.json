@@ -50,5 +50,31 @@
   },
   "users": {
     "title": "Пользователи"
+  },
+  "login": {
+    "title": "С возвращением",
+    "description": "Войдите, чтобы продолжить планировать поездки.",
+    "loginLabel": "Логин",
+    "loginPlaceholder": "Ваш логин",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "Введите пароль",
+    "submitButton": "Войти",
+    "switchPrompt": "Впервые в Travel OS?",
+    "switchLink": "Создать аккаунт",
+    "demoNote": "Демонстрационная форма — данные пока никуда не отправляются."
+  },
+  "register": {
+    "title": "Начнём путешествие",
+    "description": "Создайте аккаунт и соберите все планы в одном месте.",
+    "loginLabel": "Логин",
+    "loginPlaceholder": "Придумайте логин",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "Придумайте пароль",
+    "confirmPasswordLabel": "Повторите пароль",
+    "confirmPasswordPlaceholder": "Введите пароль ещё раз",
+    "submitButton": "Зарегистрироваться",
+    "switchPrompt": "Уже есть аккаунт?",
+    "switchLink": "Войти",
+    "demoNote": "Демонстрационная форма — данные пока никуда не отправляются."
   }
 }

@@ -126,7 +126,10 @@ export default defineConfig([
       fsd: fsdBoundaries,
     },
     rules: {
+      'arrow-body-style': ['error', 'as-needed'],
       '@stylistic/comma-dangle': ['error', 'always-multiline'],
+      '@stylistic/indent': ['error', 2],
+      '@stylistic/jsx-indent-props': ['error', 2],
       '@stylistic/no-multiple-empty-lines': ['error', { max: 1, maxEOF: 1 }],
       '@stylistic/semi': ['error', 'always'],
       'simple-import-sort/imports': ['error', {

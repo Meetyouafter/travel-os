@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
+import Button from '@shared/ui/Button';
 import ErrorPageLayout from '@shared/ui/ErrorPageLayout/ErrorPageLayout';
 
 import styles from './ServiceErrorPage.module.scss';
@@ -16,9 +17,9 @@ const ServiceErrorPage = () => {
       description={t('serviceError.description')}
       actions={(
         <div className={styles.actions}>
-          <button type="button" className={styles.retry} onClick={() => window.location.reload()}>
+          <Button type="button" onClick={() => window.location.reload()}>
             {t('serviceError.retry')}
-          </button>
+          </Button>
           <Link to="/" className={styles.homeLink}>{t('common.goHome')}</Link>
         </div>
       )}

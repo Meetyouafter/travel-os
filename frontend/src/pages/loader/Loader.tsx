@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '@shared/theme/useTheme';
+import Button from '@shared/ui/Button';
 
 import styles from './Loader.module.scss';
 
@@ -20,14 +21,15 @@ const Loader = () => {
         {theme === 'dark' ? <NightSky /> : <div className={styles.oceanSun} />}
         <Seagulls />
       </div>
-      <button
+      <Button
+        variant="secondary"
         className={styles.pause}
         type="button"
         aria-pressed={isPaused}
         onClick={() => setIsPaused(paused => !paused)}
       >
         {t('loader.pauseAnimation')}
-      </button>
+      </Button>
       <SailingStage />
     </div>
   );

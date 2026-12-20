@@ -1,34 +1,38 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter } from 'react-router-dom';
 
-import HomePage from '@pages/home';
-import Loader from '@pages/loader';
-import NotFoundPage from '@pages/not-found';
 import ServiceErrorPage from '@pages/service-error';
-import UsersPage from '@pages/users';
 
 export const router = createBrowserRouter([
   {
     errorElement: <ServiceErrorPage />,
     children: [
       {
-        path: "/",
-        element: <HomePage />,
+        path: '/',
+        lazy: async () => ({ Component: (await import('@pages/home')).default }),
       },
       {
-        path: "/users",
-        element: <UsersPage />,
+        path: '/login',
+        lazy: async () => ({ Component: (await import('@pages/login')).default }),
       },
       {
-        path: "/loader",
-        element: <Loader />,
+        path: '/register',
+        lazy: async () => ({ Component: (await import('@pages/register')).default }),
       },
       {
-        path: "/500",
-        element: <ServiceErrorPage />,
+        path: '/users',
+        lazy: async () => ({ Component: (await import('@pages/users')).default }),
       },
       {
-        path: "*",
-        element: <NotFoundPage />,
+        path: '/loader',
+        lazy: async () => ({ Component: (await import('@pages/loader')).default }),
+      },
+      {
+        path: '/500',
+        Component: ServiceErrorPage,
+      },
+      {
+        path: '*',
+        lazy: async () => ({ Component: (await import('@pages/not-found')).default }),
       },
     ],
   },

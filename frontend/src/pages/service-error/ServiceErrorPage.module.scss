@@ -6,20 +6,6 @@
   margin-top: 20px;
 }
 
-.retry {
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 1px solid var(--page-ink);
-  border-radius: 5px;
-  background: var(--page-ink);
-  color: var(--page-start);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:hover { box-shadow: 0 4px 12px #14263b38; }
-}
-
 .home-link {
   display: inline-flex;
   align-items: center;
@@ -29,7 +15,7 @@
   text-underline-offset: .2em;
 }
 
-.retry:focus-visible, .home-link:focus-visible {
+.home-link:focus-visible {
   outline: 2px solid var(--page-ink);
   outline-offset: 4px;
 }

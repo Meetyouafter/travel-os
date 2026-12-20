@@ -50,5 +50,31 @@
   },
   "users": {
     "title": "Users"
+  },
+  "login": {
+    "title": "Welcome back",
+    "description": "Sign in to keep planning your trips.",
+    "loginLabel": "Username",
+    "loginPlaceholder": "Your username",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "submitButton": "Sign in",
+    "switchPrompt": "New to Travel OS?",
+    "switchLink": "Create an account",
+    "demoNote": "Demo form — your details are not sent anywhere yet."
+  },
+  "register": {
+    "title": "Start your journey",
+    "description": "Create an account and keep all your plans in one place.",
+    "loginLabel": "Username",
+    "loginPlaceholder": "Choose a username",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Choose a password",
+    "confirmPasswordLabel": "Repeat password",
+    "confirmPasswordPlaceholder": "Enter your password again",
+    "submitButton": "Create account",
+    "switchPrompt": "Already have an account?",
+    "switchLink": "Sign in",
+    "demoNote": "Demo form — your details are not sent anywhere yet."
   }
 }

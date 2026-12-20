@@ -26,10 +26,8 @@ const reflections = Array.from({ length: 170 }, (_, i) => {
   };
 });
 
-const MoonReflection = () => {
-  return <svg className={styles.oceanMoonReflection} viewBox="0 0 400 270" preserveAspectRatio="none" fill="none">
-    {reflections.map((reflection, i) => <path key={i} className={styles.moonGlint} d={reflection.shape} style={reflection.style}/>)}
-  </svg>;
-};
+const MoonReflection = () => <svg className={styles.oceanMoonReflection} viewBox="0 0 400 270" preserveAspectRatio="none" fill="none">
+  {reflections.map((reflection, i) => <path key={i} className={styles.moonGlint} d={reflection.shape} style={reflection.style}/>)}
+</svg>;
 
 export default MoonReflection;

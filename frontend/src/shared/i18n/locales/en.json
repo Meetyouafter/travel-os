@@ -123,6 +123,14 @@
     },
     "account": "Account",
     "preview": "Preview",
-    "summary": "User data is not connected yet."
+    "summary": "Account information.",
+    "loading": "Loading profile…",
+    "error": "Could not load the profile. Try sending the request again.",
+    "notFound": "User not found.",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "pageLoader": {
+    "label": "Finding our way…"
   }
 }

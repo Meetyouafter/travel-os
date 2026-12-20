@@ -18,7 +18,7 @@ const ServiceErrorPage = () => {
       description={t('serviceError.description')}
       actions={(
         <div className={styles.actions}>
-          <Button type="button" onClick={() => window.location.reload()}>
+          <Button type='button' onClick={() => window.location.reload()}>
             {t('serviceError.retry')}
           </Button>
           <Link to={ROUTES.HOME} className={styles.homeLink}>{t('common.goHome')}</Link>

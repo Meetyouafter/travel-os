@@ -125,7 +125,11 @@ const fsdBoundaries = {
 
           const targetRelativePath = path.relative(targetSlice.root, targetPath);
           if (targetRelativePath && !/^index\.[^/]+$/.test(targetRelativePath)) {
-            context.report({ node: node.source, messageId: 'slice', data: { layer: targetSlice.layer } });
+            context.report({
+              node: node.source,
+              messageId: 'slice',
+              data: { layer: targetSlice.layer },
+            });
           }
         };
 
@@ -154,7 +158,10 @@ export default defineConfig([
       '@stylistic/comma-dangle': ['error', 'always-multiline'],
       '@stylistic/indent': ['error', 2],
       '@stylistic/jsx-indent-props': ['error', 2],
+      '@stylistic/jsx-quotes': ['error', 'prefer-single'],
+      '@stylistic/max-len': ['error', { code: 100 }],
       '@stylistic/no-multiple-empty-lines': ['error', { max: 1, maxEOF: 1 }],
+      '@stylistic/quotes': ['error', 'single'],
       '@stylistic/semi': ['error', 'always'],
       'simple-import-sort/imports': ['error', {
         groups: [

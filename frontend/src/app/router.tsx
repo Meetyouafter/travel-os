@@ -4,6 +4,9 @@ import Loader from '@pages/loader';
 import ServiceErrorPage from '@pages/service-error';
 import { ROUTES } from '@shared/config';
 
+import AppLayout from './layouts/AppLayout';
+import AuthLayout from './layouts/AuthLayout';
+
 export const router = createBrowserRouter([
   {
     path: ROUTES.HOME,
@@ -11,20 +14,30 @@ export const router = createBrowserRouter([
     errorElement: <ServiceErrorPage />,
     children: [
       {
-        index: true,
-        lazy: async () => ({ Component: (await import('@pages/home')).default }),
+        Component: AppLayout,
+        children: [
+          {
+            index: true,
+            lazy: async () => ({ Component: (await import('@pages/home')).default }),
+          },
+          {
+            path: ROUTES.PROFILE,
+            lazy: async () => ({ Component: (await import('@pages/user')).default }),
+          },
+        ],
       },
       {
-        path: ROUTES.SIGNIN,
-        lazy: async () => ({ Component: (await import('@pages/login')).default }),
-      },
-      {
-        path: ROUTES.SIGNUP,
-        lazy: async () => ({ Component: (await import('@pages/register')).default }),
-      },
-      {
-        path: ROUTES.PROFILE,
-        lazy: async () => ({ Component: (await import('@pages/user')).default }),
+        Component: AuthLayout,
+        children: [
+          {
+            path: ROUTES.SIGNIN,
+            lazy: async () => ({ Component: (await import('@pages/login')).default }),
+          },
+          {
+            path: ROUTES.SIGNUP,
+            lazy: async () => ({ Component: (await import('@pages/register')).default }),
+          },
+        ],
       },
       {
         path: ROUTES.LOADER,
@@ -46,8 +59,13 @@ export const router = createBrowserRouter([
     errorElement: <ServiceErrorPage />,
     children: [
       {
-        path: ROUTES.ADMIN_USERS,
-        lazy: async () => ({ Component: (await import('@pages/users')).default }),
+        Component: AppLayout,
+        children: [
+          {
+            path: ROUTES.ADMIN_USERS,
+            lazy: async () => ({ Component: (await import('@pages/users')).default }),
+          },
+        ],
       },
       {
         path: ROUTES.NOT_FOUND,

@@ -20,9 +20,9 @@ const RegisterForm = () => {
         <label className={styles.field}>
           <span>{t('register.loginLabel')}</span>
           <input
-            name="username"
-            type="text"
-            autoComplete="username"
+            name='username'
+            type='text'
+            autoComplete='username'
             placeholder={t('register.loginPlaceholder')}
             required
           />
@@ -31,9 +31,9 @@ const RegisterForm = () => {
         <label className={styles.field}>
           <span>{t('register.passwordLabel')}</span>
           <input
-            name="password"
-            type="password"
-            autoComplete="new-password"
+            name='password'
+            type='password'
+            autoComplete='new-password'
             placeholder={t('register.passwordPlaceholder')}
             required
           />
@@ -42,17 +42,17 @@ const RegisterForm = () => {
         <label className={styles.field}>
           <span>{t('register.confirmPasswordLabel')}</span>
           <input
-            name="confirmPassword"
-            type="password"
-            autoComplete="new-password"
+            name='confirmPassword'
+            type='password'
+            autoComplete='new-password'
             placeholder={t('register.confirmPasswordPlaceholder')}
             required
           />
         </label>
 
-        <Button className={styles.submitButton} type="submit">
+        <Button className={styles.submitButton} type='submit'>
           {t('register.submitButton')}
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden='true'>↗</span>
         </Button>
       </form>
 

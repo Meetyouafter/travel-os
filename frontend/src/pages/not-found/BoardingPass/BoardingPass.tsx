@@ -10,20 +10,22 @@ const BoardingPass = () => {
       <div className={styles.ticket}>
         <div className={styles.main}>
           <div className={styles.top}>
-            <span className={styles.brand}>{t('brand.prefix')}<span>{t('brand.suffix')}</span>.</span>
+            <span className={styles.brand}>
+              {t('brand.prefix')}<span>{t('brand.suffix')}</span>.
+            </span>
             <span className={styles.label}>{t('notFound.ticketType')}</span>
           </div>
 
           <div className={styles.route}>
             <div className={styles.stop}>
               <span className={styles.label}>{t('notFound.from')}</span>
-              <strong className={styles.airport} aria-hidden="true">TOS</strong>
+              <strong className={styles.airport} aria-hidden='true'>TOS</strong>
               <span className={styles.place}>{t('notFound.fromName')}</span>
             </div>
-            <span className={styles.flightPath} aria-hidden="true"><span>✈</span></span>
+            <span className={styles.flightPath} aria-hidden='true'><span>✈</span></span>
             <div className={styles.stop}>
               <span className={styles.label}>{t('notFound.to')}</span>
-              <strong className={styles.airport} aria-hidden="true">???</strong>
+              <strong className={styles.airport} aria-hidden='true'>???</strong>
               <span className={styles.place}>{t('notFound.toName')}</span>
             </div>
           </div>
@@ -39,7 +41,7 @@ const BoardingPass = () => {
 
         <div className={styles.stub}>
           <span className={styles.code}>404</span>
-          <span className={styles.barcode} aria-hidden="true" />
+          <span className={styles.barcode} aria-hidden='true' />
         </div>
       </div>
     </div>

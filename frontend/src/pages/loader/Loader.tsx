@@ -17,14 +17,14 @@ const Loader = () => {
 
   return (
     <div className={styles.loaderPage} data-theme={theme} data-paused={isPaused}>
-      <div className={styles.oceanSky} aria-hidden="true">
+      <div className={styles.oceanSky} aria-hidden='true'>
         {theme === 'dark' ? <NightSky /> : <div className={styles.oceanSun} />}
         <Seagulls />
       </div>
       <Button
-        variant="secondary"
+        variant='secondary'
         className={styles.pause}
-        type="button"
+        type='button'
         aria-pressed={isPaused}
         onClick={() => setIsPaused(paused => !paused)}
       >

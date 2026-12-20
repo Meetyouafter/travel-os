@@ -18,7 +18,7 @@ const NotFoundPage = () => {
       actions={(
         <Link to={ROUTES.HOME} className={styles.homeLink}>
           {t('common.goHome')}
-          <span aria-hidden="true">→</span>
+          <span aria-hidden='true'>→</span>
         </Link>
       )}
       illustration={<BoardingPass />}

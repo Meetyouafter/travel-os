@@ -20,9 +20,9 @@ const LoginForm = () => {
         <label className={styles.field}>
           <span>{t('login.loginLabel')}</span>
           <input
-            name="username"
-            type="text"
-            autoComplete="username"
+            name='username'
+            type='text'
+            autoComplete='username'
             placeholder={t('login.loginPlaceholder')}
             required
           />
@@ -31,17 +31,17 @@ const LoginForm = () => {
         <label className={styles.field}>
           <span>{t('login.passwordLabel')}</span>
           <input
-            name="password"
-            type="password"
-            autoComplete="current-password"
+            name='password'
+            type='password'
+            autoComplete='current-password'
             placeholder={t('login.passwordPlaceholder')}
             required
           />
         </label>
 
-        <Button className={styles.submitButton} type="submit">
+        <Button className={styles.submitButton} type='submit'>
           {t('login.submitButton')}
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden='true'>↗</span>
         </Button>
       </form>
 

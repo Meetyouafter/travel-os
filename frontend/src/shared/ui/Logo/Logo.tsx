@@ -10,8 +10,13 @@ const Logo = () => {
 
   return (
     <NavLink to={ROUTES.HOME} className={styles.logo} aria-label={t('brand.homeLink')}>
-      <span className={styles.logoIcon} aria-hidden="true">↗</span>
-      {t('brand.prefix')}<span className={styles.logoOs}>{t('brand.suffix')}</span><span>.</span>
+      <img
+        className={styles.image}
+        src='/logo/logo.svg'
+        width={195}
+        height={30}
+        alt=''
+      />
     </NavLink>
   );
 };

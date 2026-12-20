@@ -1,37 +1,53 @@
 import { createBrowserRouter } from 'react-router-dom';
 
 import ServiceErrorPage from '@pages/service-error';
+import { ROUTES } from '@shared/config';
 
 export const router = createBrowserRouter([
   {
+    path: ROUTES.HOME,
     errorElement: <ServiceErrorPage />,
     children: [
       {
-        path: '/',
+        index: true,
         lazy: async () => ({ Component: (await import('@pages/home')).default }),
       },
       {
-        path: '/login',
+        path: ROUTES.SIGNIN,
         lazy: async () => ({ Component: (await import('@pages/login')).default }),
       },
       {
-        path: '/register',
+        path: ROUTES.SIGNUP,
         lazy: async () => ({ Component: (await import('@pages/register')).default }),
       },
       {
-        path: '/users',
-        lazy: async () => ({ Component: (await import('@pages/users')).default }),
+        path: ROUTES.USER,
+        lazy: async () => ({ Component: (await import('@pages/user')).default }),
       },
       {
-        path: '/loader',
+        path: ROUTES.LOADER,
         lazy: async () => ({ Component: (await import('@pages/loader')).default }),
       },
       {
-        path: '/500',
+        path: ROUTES.SERVICE_ERROR,
         Component: ServiceErrorPage,
       },
       {
-        path: '*',
+        path: ROUTES.NOT_FOUND,
+        lazy: async () => ({ Component: (await import('@pages/not-found')).default }),
+      },
+    ],
+  },
+  {
+    path: ROUTES.ADMIN,
+    errorElement: <ServiceErrorPage />,
+    children: [
+      {
+        path: ROUTES.ADMIN_USERS,
+        lazy: async () => ({ Component: (await import('@pages/users')).default }),
+      },
+      {
+        path: ROUTES.NOT_FOUND,
         lazy: async () => ({ Component: (await import('@pages/not-found')).default }),
       },
     ],

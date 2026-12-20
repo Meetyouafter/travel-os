@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import Logo from '@shared/ui/Logo/Logo';
+import Logo from '@shared/ui/Logo';
 
 import styles from './AuthLayout.module.scss';
 

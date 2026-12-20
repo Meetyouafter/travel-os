@@ -48,7 +48,7 @@ const resolveImport = (filename, source) => {
 
   for (const [alias, target] of Object.entries(aliases)) {
     if (source === alias || source.startsWith(`${alias}/`)) {
-      return path.resolve(sourceRoot, target, source.slice(alias.length));
+      return path.resolve(sourceRoot, target, source.slice(alias.length + 1));
     }
   }
 
@@ -65,6 +65,7 @@ const fsdBoundaries = {
         messages: {
           layer: 'FSD: {{fromLayer}} cannot import from upper layer {{toLayer}}.',
           slice: 'FSD: import another {{layer}} slice through its public API (index.ts).',
+          sharedUi: 'FSD: import shared/ui/{{component}} through its public API (index.ts).',
         },
       },
       create(context) {
@@ -76,11 +77,33 @@ const fsdBoundaries = {
         }
 
         const checkImport = (node) => {
+          if (typeof node.source.value !== 'string') {
+            return;
+          }
+
           const targetPath = resolveImport(filename, node.source.value);
           const targetSlice = targetPath && getSlice(targetPath);
 
           if (!targetSlice) {
             return;
+          }
+
+          const [sharedSegment, component, ...internalPath] = path
+            .relative(path.join(sourceRoot, 'shared'), targetPath)
+            .split(path.sep);
+
+          if (sharedSegment === 'ui' && component && internalPath.length > 0) {
+            const componentRoot = path.join(sourceRoot, 'shared', 'ui', component);
+            const importerPath = path.relative(componentRoot, filename);
+            const isInternal = importerPath !== '..'
+              && !importerPath.startsWith(`..${path.sep}`)
+              && !path.isAbsolute(importerPath);
+            const isPublicApi = internalPath.length === 1 && /^index\.[^/]+$/.test(internalPath[0]);
+
+            if (!isInternal && !isPublicApi) {
+              context.report({ node: node.source, messageId: 'sharedUi', data: { component } });
+              return;
+            }
           }
 
           if (layerOrder.has(sourceSlice.layer)
@@ -108,6 +131,7 @@ const fsdBoundaries = {
 
         return {
           ImportDeclaration: checkImport,
+          ImportExpression: checkImport,
           ExportNamedDeclaration: (node) => node.source && checkImport(node),
           ExportAllDeclaration: checkImport,
         };

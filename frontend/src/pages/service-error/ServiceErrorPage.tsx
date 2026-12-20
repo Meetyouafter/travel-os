@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
+import { ROUTES } from '@shared/config';
 import Button from '@shared/ui/Button';
-import ErrorPageLayout from '@shared/ui/ErrorPageLayout/ErrorPageLayout';
+import ErrorPageLayout from '@shared/ui/ErrorPageLayout';
 
 import styles from './ServiceErrorPage.module.scss';
 
@@ -20,7 +21,7 @@ const ServiceErrorPage = () => {
           <Button type="button" onClick={() => window.location.reload()}>
             {t('serviceError.retry')}
           </Button>
-          <Link to="/" className={styles.homeLink}>{t('common.goHome')}</Link>
+          <Link to={ROUTES.HOME} className={styles.homeLink}>{t('common.goHome')}</Link>
         </div>
       )}
       illustration={<DepartureBoard />}

@@ -2,6 +2,7 @@ import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
+import { ROUTES } from '@shared/config';
 import Button from '@shared/ui/Button';
 
 import styles from './AuthForm.module.scss';
@@ -47,7 +48,7 @@ const LoginForm = () => {
       <p className={styles.switchPrompt}>
         {t('login.switchPrompt')}
         {' '}
-        <Link className={styles.textLink} to="/register">
+        <Link className={styles.textLink} to={ROUTES.SIGNUP}>
           {t('login.switchLink')}
         </Link>
       </p>

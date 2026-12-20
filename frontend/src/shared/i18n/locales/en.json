@@ -48,9 +48,6 @@
     "status": "Status",
     "delayed": "Delayed"
   },
-  "users": {
-    "title": "Users"
-  },
   "login": {
     "title": "Welcome back",
     "description": "Sign in to keep planning your trips.",
@@ -76,5 +73,51 @@
     "switchPrompt": "Already have an account?",
     "switchLink": "Sign in",
     "demoNote": "Demo form — your details are not sent anywhere yet."
+  },
+  "admin": {
+    "users": {
+      "title": "Users",
+      "admin": "Administration",
+      "description": "Registrations and accounts, all in one place.",
+      "preview": "Preview",
+      "total": "Total users",
+      "today": "Registrations today",
+      "week": "In the last 7 days",
+      "unavailable": "No data",
+      "directory": "All users",
+      "directoryDescription": "Directory of registered accounts",
+      "search": "Search users",
+      "searchPlaceholder": "Search by username or email",
+      "searchHint": "Search will be available when user data is added.",
+      "username": "Username",
+      "email": "Email",
+      "registeredAt": "Registration date",
+      "status": "Status",
+      "emptyTitle": "Nothing here yet",
+      "emptyDescription": "Registered users and their account information will appear here.",
+      "summary": "User data is not connected yet."
+    }
+  },
+  "user": {
+    "title": "User",
+    "description": "Profile and account information.",
+    "profile": "User details",
+    "empty": "No data",
+    "fields": {
+      "id": "ID",
+      "login": "Username",
+      "email": "Email",
+      "avatar": "Avatar",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "bio": "Bio",
+      "is_active": "Account active",
+      "created_at": "Registration date",
+      "updated_at": "Last updated",
+      "language": "Language"
+    },
+    "account": "Account",
+    "preview": "Preview",
+    "summary": "User data is not connected yet."
   }
 }

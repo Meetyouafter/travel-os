@@ -132,5 +132,25 @@
   },
   "pageLoader": {
     "label": "Finding our way…"
+  },
+  "navigation": {
+    "label": "Main navigation",
+    "home": "Home",
+    "trips": "Trips",
+    "itinerary": "Daily itinerary",
+    "budget": "Budget",
+    "preparation": "Preparation",
+    "packing": "Packing list",
+    "bookings": "Bookings",
+    "documents": "Documents",
+    "archive": "Trip archive",
+    "account": "Account",
+    "profile": "Profile",
+    "users": "Users",
+    "open": "Open menu",
+    "close": "Close menu",
+    "skip": "Skip to content",
+    "loading": "Loading page…",
+    "travel": "Travel"
   }
 }

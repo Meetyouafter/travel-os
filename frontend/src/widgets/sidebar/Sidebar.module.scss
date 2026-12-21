@@ -1,0 +1,124 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: 28px 16px 20px;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 28px;
+}
+
+.navigation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.groupTitle {
+  margin: 0 0 10px;
+  padding: 0 14px;
+  color: var(--muted);
+  font-size: .6875rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.list {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: var(--text);
+  font-size: .875rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background 160ms ease;
+
+  svg { flex-shrink: 0; }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+}
+
+a.link:hover { background: var(--soft); }
+
+.active {
+  background: var(--soft);
+  font-weight: 600;
+}
+
+.account {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 860px) {
+  .sidebar {
+    z-index: 10;
+    height: auto;
+    padding: 12px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand { padding: 0; }
+  .toggle { display: flex; }
+
+  .navigation {
+    display: none;
+    max-height: calc(100dvh - 100px);
+    margin-top: 20px;
+    padding-bottom: 8px;
+  }
+
+  .open { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link { transition: none; }
+}

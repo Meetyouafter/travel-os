@@ -1,5 +1,13 @@
 export const ROUTES = {
   HOME: '/',
+  TRIPS: '/trips',
+  ITINERARY: '/itinerary',
+  BUDGET: '/budget',
+  PREPARATION: '/preparation',
+  PACKING: '/packing',
+  BOOKINGS: '/bookings',
+  DOCUMENTS: '/documents',
+  ARCHIVE: '/archive',
   SIGNIN: '/signin',
   SIGNUP: '/signup',
   ADMIN: '/admin',

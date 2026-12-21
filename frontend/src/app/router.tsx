@@ -21,6 +21,38 @@ export const router = createBrowserRouter([
             lazy: async () => ({ Component: (await import('@pages/home')).default }),
           },
           {
+            path: ROUTES.TRIPS,
+            lazy: async () => ({ Component: (await import('@pages/trips')).default }),
+          },
+          {
+            path: ROUTES.ITINERARY,
+            lazy: async () => ({ Component: (await import('@pages/itinerary')).default }),
+          },
+          {
+            path: ROUTES.BUDGET,
+            lazy: async () => ({ Component: (await import('@pages/budget')).default }),
+          },
+          {
+            path: ROUTES.PREPARATION,
+            lazy: async () => ({ Component: (await import('@pages/preparation')).default }),
+          },
+          {
+            path: ROUTES.PACKING,
+            lazy: async () => ({ Component: (await import('@pages/packing')).default }),
+          },
+          {
+            path: ROUTES.BOOKINGS,
+            lazy: async () => ({ Component: (await import('@pages/bookings')).default }),
+          },
+          {
+            path: ROUTES.DOCUMENTS,
+            lazy: async () => ({ Component: (await import('@pages/documents')).default }),
+          },
+          {
+            path: ROUTES.ARCHIVE,
+            lazy: async () => ({ Component: (await import('@pages/archive')).default }),
+          },
+          {
             path: ROUTES.PROFILE,
             lazy: async () => ({ Component: (await import('@pages/user')).default }),
           },

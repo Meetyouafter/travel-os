@@ -20,16 +20,20 @@ export const userSchema = userListItemSchema.extend({
 });
 
 // GetByID currently serializes the Go model directly, unlike the list DTO.
-export interface UserDetailsResponse {
-  ID: number;
-  Login: string;
-  Email: string | null;
-  Avatar: string | null;
-  FirstName: string | null;
-  LastName: string | null;
-  IsActive: boolean;
-  Bio: string | null;
-  CreatedAt: string;
-  UpdatedAt: string;
-  Language: string;
-}
+export const userDetailsResponseSchema = z.object({
+  ID: userListItemSchema.shape.id,
+  Login: userListItemSchema.shape.login,
+  Email: userListItemSchema.shape.email,
+  Avatar: userListItemSchema.shape.avatar,
+  FirstName: userListItemSchema.shape.first_name,
+  LastName: userListItemSchema.shape.last_name,
+  IsActive: userListItemSchema.shape.is_active,
+  Bio: userSchema.shape.bio,
+  CreatedAt: userSchema.shape.created_at,
+  UpdatedAt: userSchema.shape.updated_at,
+  Language: userSchema.shape.language,
+});
+
+export type UserListItem = z.infer<typeof userListItemSchema>;
+export type User = z.infer<typeof userSchema>;
+export type UserDetailsResponse = z.infer<typeof userDetailsResponseSchema>;

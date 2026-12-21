@@ -36,7 +36,7 @@ func (r *PostgresRepository) GetAll(
 	`
 
 	rows, err := r.db.QueryContext(ctx, query)
-	if err  != nil {
+	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
@@ -60,7 +60,7 @@ func (r *PostgresRepository) GetAll(
 			&user.Language,
 		)
 		if err != nil {
-			return  nil, err
+			return nil, err
 		}
 
 		users = append(users, user)
@@ -85,7 +85,7 @@ func (r *PostgresRepository) GetByID(
 			avatar,
 			first_name,
 			last_name,
-			is_active,
+			is_active
 		FROM users
 		WHERE id = $1
 	`

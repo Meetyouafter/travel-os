@@ -34,6 +34,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
   db:
     image: postgres:18-alpine
@@ -45,7 +47,7 @@ services:
     ports:
       - "127.0.0.1:5434:5432"
     volumes:
-      - travel_os_postgres_data:/var/lib/posgresql
+      - travel_os_postgres_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
@@ -66,7 +68,8 @@ services:
       - "${DATABASE_URL}"
       - "up"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
 volumes:
   travel_os_postgres_data:

@@ -2,8 +2,8 @@ package database
 
 import (
 	"database/sql"
-	"os"
 	_ "github.com/jackc/pgx/v5/stdlib"
+	"os"
 )
 
 func ConnectDB() (*sql.DB, error) {

@@ -27,13 +27,13 @@ func (h *Handler) GetAll(w http.ResponseWriter, r *http.Request) {
 
 	for _, user := range users {
 		response = append(response, UserListItemResponse{
-			ID: user.ID,
-			Login: user.Login,
-			Email: user.Email,
-			Avatar: user.Avatar,
+			ID:        user.ID,
+			Login:     user.Login,
+			Email:     user.Email,
+			Avatar:    user.Avatar,
 			FirstName: user.FirstName,
-			LastName: user.LastName,
-			IsActive: user.IsActive,
+			LastName:  user.LastName,
+			IsActive:  user.IsActive,
 		})
 	}
 

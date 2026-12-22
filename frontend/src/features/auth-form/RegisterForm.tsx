@@ -59,7 +59,7 @@ const RegisterForm = () => {
       <p className={styles.switchPrompt}>
         {t('register.switchPrompt')}
         {' '}
-        <Link className={styles.textLink} to={ROUTES.SIGNIN}>
+        <Link className={styles.textLink} to={ROUTES.LOGIN}>
           {t('register.switchLink')}
         </Link>
       </p>

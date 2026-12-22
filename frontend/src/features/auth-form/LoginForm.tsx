@@ -2,6 +2,7 @@ import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
+import { useLoginMutation } from '@entities/auth';
 import { ROUTES } from '@shared/config';
 import Button from '@shared/ui/Button';
 
@@ -10,8 +11,12 @@ import styles from './AuthForm.module.scss';
 const LoginForm = () => {
   const { t } = useTranslation();
 
+  const [ login ] = useLoginMutation();
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    login();
   };
 
   return (
@@ -24,7 +29,7 @@ const LoginForm = () => {
             type='text'
             autoComplete='username'
             placeholder={t('login.loginPlaceholder')}
-            required
+            // required
           />
         </label>
 
@@ -35,7 +40,7 @@ const LoginForm = () => {
             type='password'
             autoComplete='current-password'
             placeholder={t('login.passwordPlaceholder')}
-            required
+            // required
           />
         </label>
 

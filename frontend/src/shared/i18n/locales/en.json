@@ -1,7 +1,21 @@
 {
   "common": {
     "appName": "Travel OS",
-    "goHome": "Back to home"
+    "goHome": "Back to home",
+    "closeNotification": "Dismiss notification",
+    "api": {
+      "errors": {
+        "title": "Could not complete the action",
+        "invalidRequestBody": "Invalid request format",
+        "requestBodyTooLarge": "The request is too large",
+        "validationFailed": "Check the information you entered",
+        "invalidUserId": "Invalid user ID",
+        "userNotFound": "User not found",
+        "loginUnavailable": "Sign-in is temporarily unavailable",
+        "internalError": "Server error, try again later",
+        "generic": "Could not process the request, try again"
+      }
+    }
   },
   "brand": {
     "homeLink": "Travel OS — home",
@@ -23,14 +37,14 @@
     "pauseAnimation": "Pause animation",
     "eyebrow": "There is no need to rush",
     "title": "Catch<br/><em>a fair wind.</em>",
-    "description": "Your next shore is getting closer.",
+    "description": "Your next shore is getting closer",
     "status": "Charting your route",
-    "announcement": ". Loading page.",
+    "announcement": ". Loading page",
     "footer": "Breathe in. Breathe out. Explore."
   },
   "notFound": {
     "title": "Page not found",
-    "description": "Looks like this route ends here.",
+    "description": "Looks like this route ends here",
     "ticketType": "Boarding pass",
     "from": "From",
     "fromName": "Home",
@@ -50,7 +64,7 @@
   },
   "login": {
     "title": "Welcome back",
-    "description": "Sign in to keep planning your trips.",
+    "description": "Sign in to keep planning your trips",
     "loginLabel": "Username",
     "loginPlaceholder": "Your username",
     "passwordLabel": "Password",
@@ -58,11 +72,11 @@
     "submitButton": "Sign in",
     "switchPrompt": "New to Travel OS?",
     "switchLink": "Create an account",
-    "demoNote": "Demo form — your details are not sent anywhere yet."
+    "demoNote": "Demo form — your details are not sent anywhere yet"
   },
   "register": {
     "title": "Start your journey",
-    "description": "Create an account and keep all your plans in one place.",
+    "description": "Create an account and keep all your plans in one place",
     "loginLabel": "Username",
     "loginPlaceholder": "Choose a username",
     "passwordLabel": "Password",
@@ -72,13 +86,13 @@
     "submitButton": "Create account",
     "switchPrompt": "Already have an account?",
     "switchLink": "Sign in",
-    "demoNote": "Demo form — your details are not sent anywhere yet."
+    "demoNote": "Demo form — your details are not sent anywhere yet"
   },
   "admin": {
     "users": {
       "title": "Users",
       "admin": "Administration",
-      "description": "Registrations and accounts, all in one place.",
+      "description": "Registrations and accounts, all in one place",
       "preview": "Preview",
       "total": "Total users",
       "today": "Registrations today",
@@ -88,24 +102,24 @@
       "directoryDescription": "Directory of registered accounts",
       "search": "Search users",
       "searchPlaceholder": "Search by username or email",
-      "searchHint": "Search is not available yet.",
+      "searchHint": "Search is not available yet",
       "username": "Username",
       "email": "Email",
       "registeredAt": "Registration date",
       "status": "Status",
       "emptyTitle": "Nothing here yet",
-      "emptyDescription": "Registered users and their account information will appear here.",
+      "emptyDescription": "Registered users and their account information will appear here",
       "summary": "Total users: {{count}}",
       "loading": "Loading users…",
       "errorTitle": "Could not load users",
-      "errorDescription": "Try sending the request again.",
+      "errorDescription": "Try sending the request again",
       "active": "Active",
       "inactive": "Inactive"
     }
   },
   "user": {
     "title": "User",
-    "description": "Profile and account information.",
+    "description": "Profile and account information",
     "profile": "User details",
     "empty": "No data",
     "fields": {
@@ -123,10 +137,10 @@
     },
     "account": "Account",
     "preview": "Preview",
-    "summary": "Account information.",
+    "summary": "Account information",
     "loading": "Loading profile…",
     "error": "Could not load the profile. Try sending the request again.",
-    "notFound": "User not found.",
+    "notFound": "User not found",
     "yes": "Yes",
     "no": "No"
   },

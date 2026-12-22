@@ -1,6 +1,7 @@
 package main
 
 import (
+	"backend/internal/auth"
 	"backend/internal/database"
 	"backend/internal/users"
 	"log"
@@ -20,6 +21,12 @@ func main() {
 
 	http.HandleFunc("GET /api/users", usersHandler.GetAll)
 	http.HandleFunc("GET /api/users/{id}", usersHandler.GetByID)
+
+	authRepo := auth.NewPostgresRepository(db)
+	authService := auth.NewService(authRepo)
+	authHandler := auth.NewHandler(authService)
+
+	http.HandleFunc("POST /api/auth/login", authHandler.Login)
 
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }

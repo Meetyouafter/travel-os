@@ -1,10 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
 
 import { baseApi } from '@shared/api/baseApi';
+import { notificationsReducer } from '@shared/model/notifications';
 
 export const store = configureStore({
   reducer: {
     [baseApi.reducerPath]: baseApi.reducer,
+    notifications: notificationsReducer,
   },
 
   middleware: (getDefaultMiddleware) =>

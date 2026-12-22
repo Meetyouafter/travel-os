@@ -1,7 +1,10 @@
 package users
 
 import (
+	"backend/internal/httpapi"
+	"database/sql"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"strconv"
 )
@@ -19,7 +22,7 @@ func NewHandler(service *Service) *Handler {
 func (h *Handler) GetAll(w http.ResponseWriter, r *http.Request) {
 	users, err := h.service.GetAll(r.Context())
 	if err != nil {
-		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		httpapi.WriteError(w, r, http.StatusInternalServerError, httpapi.InternalError, nil)
 		return
 	}
 
@@ -48,13 +51,18 @@ func (h *Handler) GetAll(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) GetByID(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	userId, err := strconv.ParseInt(id, 10, 64)
-	if err != nil || userId < 0 {
-		http.Error(w, "Invalid user ID", http.StatusBadRequest)
+	if err != nil || userId <= 0 {
+		httpapi.WriteError(w, r, http.StatusBadRequest, httpapi.InvalidUserID, nil)
+		return
 	}
 
 	user, err := h.service.GetByID(r.Context(), userId)
 	if err != nil {
-		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		if errors.Is(err, sql.ErrNoRows) {
+			httpapi.WriteError(w, r, http.StatusNotFound, httpapi.UserNotFound, nil)
+		} else {
+			httpapi.WriteError(w, r, http.StatusInternalServerError, httpapi.InternalError, nil)
+		}
 		return
 	}
 

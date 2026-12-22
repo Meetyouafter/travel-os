@@ -62,7 +62,7 @@ export const router = createBrowserRouter([
         Component: AuthLayout,
         children: [
           {
-            path: ROUTES.SIGNIN,
+            path: ROUTES.LOGIN,
             lazy: async () => ({ Component: (await import('@pages/login')).default }),
           },
           {
@@ -95,7 +95,7 @@ export const router = createBrowserRouter([
         children: [
           {
             path: ROUTES.ADMIN_USERS,
-            lazy: async () => ({ Component: (await import('@pages/users')).default }),
+            lazy: async () => ({ Component: (await import('@pages/admin/users')).default }),
           },
         ],
       },

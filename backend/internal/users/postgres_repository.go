@@ -82,10 +82,16 @@ func (r *PostgresRepository) GetByID(
 			id,
 			login,
 			email,
+			email_verified_at,
 			avatar,
 			first_name,
 			last_name,
-			is_active
+			bio,
+			is_active,
+			created_at,
+			updated_at,
+			language,
+			role
 		FROM users
 		WHERE id = $1
 	`
@@ -98,10 +104,16 @@ func (r *PostgresRepository) GetByID(
 		&user.ID,
 		&user.Login,
 		&user.Email,
+		&user.EmailVerifiedAt,
 		&user.Avatar,
 		&user.FirstName,
 		&user.LastName,
+		&user.Bio,
 		&user.IsActive,
+		&user.CreatedAt,
+		&user.UpdatedAt,
+		&user.Language,
+		&user.Role,
 	)
 
 	if err != nil {

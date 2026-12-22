@@ -8,7 +8,7 @@ export const ROUTES = {
   BOOKINGS: '/bookings',
   DOCUMENTS: '/documents',
   ARCHIVE: '/archive',
-  SIGNIN: '/signin',
+  LOGIN: '/login',
   SIGNUP: '/signup',
   ADMIN: '/admin',
   ADMIN_USERS: '/admin/users',

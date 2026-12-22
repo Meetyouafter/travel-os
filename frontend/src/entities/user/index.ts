@@ -1,2 +1,2 @@
-export { useGetUserQuery, useGetUsersQuery } from './api/usersApi';
+export { useGetUserQuery, useGetUsersQuery } from './api';
 export type { User, UserDetailsResponse, UserListItem } from './model';

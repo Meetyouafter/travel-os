@@ -11,6 +11,7 @@
   --accent-text: #17191b;
   --soft: #e6e7e6;
   --error: #a52c21;
+  --success: #247449;
 }
 
 @mixin dark-theme {
@@ -26,6 +27,7 @@
   --accent-text: #17191b;
   --soft: #373a3d;
   --error: #ffb4a9;
+  --success: #86d9ab;
 }
 
 @mixin color-tokens {

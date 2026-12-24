@@ -72,5 +72,29 @@ services:
       db:
         condition: service_healthy
 
+  erd:
+    image: golang:1.27-alpine
+    volumes:
+      - ./docs:/docs
+      - go_erd_cache:/go/pkg/mod
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command:
+      - sh
+      - -c
+      - |
+        go run github.com/KarnerTh/mermerd@latest \
+          -c "postgresql://$${POSTGRES_USER}:$${POSTGRES_PASSWORD}@db:5432/$${POSTGRES_DB}?sslmode=disable" \
+          -s public \
+          --useAllTables \
+          -e \
+          -o /docs/schema.md
+
 volumes:
   travel_os_postgres_data:
+  go_erd_cache:

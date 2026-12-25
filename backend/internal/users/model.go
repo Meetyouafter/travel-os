@@ -1,19 +1,8 @@
 package users
 
-import "time"
-
-type Role string
-
-const (
-	RoleUser  Role = "user"
-	RoleAdmin Role = "admin"
-)
-
-type Language string
-
-const (
-	LanguageRu Language = "ru"
-	LanguageEn Language = "en"
+import (
+	"backend/internal/shared"
+	"time"
 )
 
 type User struct {
@@ -28,6 +17,6 @@ type User struct {
 	IsActive        bool
 	CreatedAt       time.Time
 	UpdatedAt       time.Time
-	Language        Language
-	Role            Role
+	Language        shared.Language
+	Role            shared.Role
 }

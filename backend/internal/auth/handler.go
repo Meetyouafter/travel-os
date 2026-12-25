@@ -2,7 +2,7 @@ package auth
 
 import (
 	"backend/internal/httpapi"
-	"backend/internal/users"
+	"backend/internal/shared"
 
 	"crypto/hmac"
 	"crypto/sha256"
@@ -21,12 +21,6 @@ import (
 type FieldError struct {
 	Field  Field               `json:"field"`
 	Reason httpapi.ErrorReason `json:"reason"`
-}
-
-type Claims struct {
-	UserID string `json:"uid"`
-	Role   string `json:"role"`
-	jwt.RegisteredClaims
 }
 
 type Handler struct {
@@ -100,18 +94,24 @@ func loadJWTSecret() ([]byte, error) {
 	return secret, nil
 }
 
-func generateJWT(userID, role string) (string, error) {
+func generateJWT(userID int64, role shared.Role) (string, error) {
 	secret, error := loadJWTSecret()
 	if error != nil {
 		return "", error
 	}
 
+	issuer := os.Getenv("JWT_ISSUER")
+	if issuer == "" {
+		return "", errors.New("переменная окружения JWT_ISSUER не задана")
+	}
+
 	now := time.Now()
-	claims := Claims{
+	claims := shared.Claims{
 		UserID: userID,
 		Role:   role,
 		RegisteredClaims: jwt.RegisteredClaims{
-			Subject:   userID,
+			Subject:   string(userID),
+			Issuer:    issuer,
 			IssuedAt:  jwt.NewNumericDate(now),
 			ExpiresAt: jwt.NewNumericDate(now.Add(JWTTimeToLive)),
 		},
@@ -166,7 +166,7 @@ func (h *Handler) Signup(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	language := users.LanguageRu
+	language := shared.LanguageRu
 	if request.Language != nil {
 		language = *request.Language
 	}
@@ -183,7 +183,7 @@ func (h *Handler) Signup(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	jwtToken, error := generateJWT("1", "w")
+	jwtToken, error := generateJWT(1, "w")
 	if error != nil {
 		httpapi.WriteError(w, r, http.StatusBadRequest, httpapi.ErrorCodeInternal, error)
 		return
@@ -192,7 +192,7 @@ func (h *Handler) Signup(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 
-	if err := json.NewEncoder(w).Encode(AuthResponse{ AccessToken: jwtToken }); err != nil {
+	if err := json.NewEncoder(w).Encode(AuthResponse{AccessToken: jwtToken}); err != nil {
 		return
 	}
 }

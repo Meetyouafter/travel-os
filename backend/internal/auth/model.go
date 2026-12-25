@@ -1,8 +1,6 @@
 package auth
 
-import (
-	"backend/internal/users"
-)
+import "backend/internal/shared"
 
 type LoginUserData struct {
 	Login    string
@@ -13,7 +11,7 @@ type SignupUserData struct {
 	Email        string
 	Login        string
 	PasswordHash string
-	Language     users.Language
+	Language     shared.Language
 }
 
 type AccessToken struct {

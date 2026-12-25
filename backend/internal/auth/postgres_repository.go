@@ -1,7 +1,7 @@
 package auth
 
 import (
-	"backend/internal/users"
+	"backend/internal/shared"
 	"context"
 	"database/sql"
 )
@@ -52,7 +52,7 @@ func (r *PostgresRepository) CheckIsLoginExist(ctx context.Context, login string
 	return exists, nil
 }
 
-func (r *PostgresRepository) CreateUser(ctx context.Context, email, login, password_hash string, language users.Language) error {
+func (r *PostgresRepository) CreateUser(ctx context.Context, email, login, password_hash string, language shared.Language) error {
 	query := `
 		INSERT INTO users (email, login, password_hash, language)
 		VALUES ($1, $2, $3, $4)

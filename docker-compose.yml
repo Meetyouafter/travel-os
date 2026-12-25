@@ -21,6 +21,8 @@ services:
     container_name: backend
     environment:
       DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      PASSWORD_PEPPER: ${PASSWORD_PEPPER}
     build:
       context: ./backend
       dockerfile: Dockerfile

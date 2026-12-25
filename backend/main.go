@@ -26,6 +26,7 @@ func main() {
 	authService := auth.NewService(authRepo)
 	authHandler := auth.NewHandler(authService)
 
+	http.HandleFunc("POST /api/auth/signup", authHandler.Signup)
 	http.HandleFunc("POST /api/auth/login", authHandler.Login)
 
 	log.Fatal(http.ListenAndServe(":8080", nil))

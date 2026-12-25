@@ -4,17 +4,18 @@ import (
 	"backend/internal/users"
 )
 
-type Login struct {
-	Login string
+type LoginUserData struct {
+	Login    string
 	Password string
 }
 
-type Signup struct {
-	Login string
-	Password string
-	Language users.Language
+type SignupUserData struct {
+	Email        string
+	Login        string
+	PasswordHash string
+	Language     users.Language
 }
 
-type Auth struct {
+type AccessToken struct {
 	AccessToken string
 }

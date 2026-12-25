@@ -22,7 +22,7 @@ func NewHandler(service *Service) *Handler {
 func (h *Handler) GetAll(w http.ResponseWriter, r *http.Request) {
 	users, err := h.service.GetAll(r.Context())
 	if err != nil {
-		httpapi.WriteError(w, r, http.StatusInternalServerError, httpapi.InternalError, nil)
+		httpapi.WriteError(w, r, http.StatusInternalServerError, httpapi.ErrorCodeInternal, nil)
 		return
 	}
 
@@ -52,16 +52,16 @@ func (h *Handler) GetByID(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	userId, err := strconv.ParseInt(id, 10, 64)
 	if err != nil || userId <= 0 {
-		httpapi.WriteError(w, r, http.StatusBadRequest, httpapi.InvalidUserID, nil)
+		httpapi.WriteError(w, r, http.StatusBadRequest, httpapi.ErrorCodeInvalidRequestBody, nil)
 		return
 	}
 
 	user, err := h.service.GetByID(r.Context(), userId)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
-			httpapi.WriteError(w, r, http.StatusNotFound, httpapi.UserNotFound, nil)
+			httpapi.WriteError(w, r, http.StatusNotFound, httpapi.ErrorCodeNotFound, nil)
 		} else {
-			httpapi.WriteError(w, r, http.StatusInternalServerError, httpapi.InternalError, nil)
+			httpapi.WriteError(w, r, http.StatusInternalServerError, httpapi.ErrorCodeInternal, nil)
 		}
 		return
 	}

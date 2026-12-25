@@ -1,16 +1,24 @@
-export const INVALID_REQUEST_BODY = 'invalid_request_body';
-export const REQUEST_BODY_TOO_LARGE = 'request_body_too_large';
-export const VALIDATION_FAILED = 'validation_failed';
-export const INVALID_USER_ID = 'invalid_user_id';
-export const USER_NOT_FOUND = 'user_not_found';
-export const LOGIN_UNAVAILABLE = 'login_unavailable';
-export const INTERNAL_ERROR = 'internal_error';
+export const ERROR_CODES = {
+  UNAUTHORIZED: 'UNAUTHORIZED',
+  FORBIDDEN: 'FORBIDDEN',
+  NOT_FOUND: 'NOT_FOUND',
+  CONFLICT: 'CONFLICT',
+  TOO_MANY_REQUESTS: 'TOO_MANY_REQUESTS',
+  PAYLOAD_TOO_LARGE: 'PAYLOAD_TOO_LARGE',
+  UNSUPPORTED_MEDIA_TYPE: 'UNSUPPORTED_MEDIA_TYPE',
+  INVALID_REQUEST_BODY: 'INVALID_REQUEST_BODY',
+  VALIDATION_FAILED: 'VALIDATION_FAILED',
+  INTERNAL_ERROR: 'INTERNAL_ERROR',
+  BAD_GATEWAY: 'BAD_GATEWAY',
+  GATEWAY_TIMEOUT: 'GATEWAY_TIMEOUT',
+  SERVICE_UNAVAILABLE: 'SERVICE_UNAVAILABLE',
+} as const;
 
-export type ApiErrorCode =
-  typeof INVALID_REQUEST_BODY |
-  typeof REQUEST_BODY_TOO_LARGE |
-  typeof VALIDATION_FAILED |
-  typeof INVALID_USER_ID |
-  typeof USER_NOT_FOUND |
-  typeof LOGIN_UNAVAILABLE |
-  typeof INTERNAL_ERROR;
+export type ErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES];
+
+export const ERROR_REASONS = {
+  INCORRECT_LENGTH: 'INCORRECT_LENGTH',
+  ALREADY_TAKEN: 'ALREADY_TAKEN',
+} as const;
+
+export type ErrorReason = (typeof ERROR_REASONS)[keyof typeof ERROR_REASONS];

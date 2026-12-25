@@ -67,7 +67,7 @@ export const router = createBrowserRouter([
           },
           {
             path: ROUTES.SIGNUP,
-            lazy: async () => ({ Component: (await import('@pages/register')).default }),
+            lazy: async () => ({ Component: (await import('@pages/signup')).default }),
           },
         ],
       },

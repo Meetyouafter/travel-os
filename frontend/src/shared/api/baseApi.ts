@@ -6,15 +6,7 @@ import type {
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { ParseKeys } from 'i18next';
 
-import {
-  INTERNAL_ERROR,
-  INVALID_REQUEST_BODY,
-  INVALID_USER_ID,
-  LOGIN_UNAVAILABLE,
-  REQUEST_BODY_TOO_LARGE,
-  USER_NOT_FOUND,
-  VALIDATION_FAILED,
-} from '@shared/config';
+import { ERROR_CODES } from '@shared/config';
 import { notificationAdded } from '@shared/model/notifications';
 
 const rawBaseQuery = fetchBaseQuery({ baseUrl: '/api' });
@@ -32,32 +24,26 @@ const getErrorCode = (data: unknown): string | undefined => {
   return typeof error.code === 'string' ? error.code : undefined;
 };
 
-const getDescriptionKey = (status: number | string, code?: string): ParseKeys => {
+const getDescriptionKey = (status: number | string, code?: string): ParseKeys | void => {
   if (status === 400) {
     switch (code) {
-      case INVALID_REQUEST_BODY:
+      case ERROR_CODES.INVALID_REQUEST_BODY:
         return 'common.api.errors.invalidRequestBody';
-      case VALIDATION_FAILED:
-        return 'common.api.errors.validationFailed';
-      case INVALID_USER_ID:
-        return 'common.api.errors.invalidUserId';
     }
   }
 
-  if (status === 413 && code === REQUEST_BODY_TOO_LARGE) {
+  if (status === 413 && code === ERROR_CODES.PAYLOAD_TOO_LARGE) {
     return 'common.api.errors.requestBodyTooLarge';
   }
-  if (status === 404 && code === USER_NOT_FOUND) {
+  if (status === 404 && code === ERROR_CODES.NOT_FOUND) {
     return 'common.api.errors.userNotFound';
   }
-  if (status === 503 && code === LOGIN_UNAVAILABLE) {
+  if (status === 503 && code === ERROR_CODES.FORBIDDEN) {
     return 'common.api.errors.loginUnavailable';
   }
-  if (status === 500 && code === INTERNAL_ERROR) {
+  if (status === 500 && code === ERROR_CODES.INTERNAL_ERROR) {
     return 'common.api.errors.internalError';
   }
-
-  return 'common.api.errors.generic';
 };
 
 const baseQueryWithErrorHandling: BaseQueryFn<
@@ -73,11 +59,15 @@ const baseQueryWithErrorHandling: BaseQueryFn<
       : result.error.status;
     const code = 'data' in result.error ? getErrorCode(result.error.data) : undefined;
 
-    api.dispatch(notificationAdded({
-      titleKey: 'common.api.errors.title',
-      descriptionKey: getDescriptionKey(status, code),
-      variant: 'error',
-    }));
+    const descriptionKey = getDescriptionKey(status, code);
+
+    if (descriptionKey) {
+      api.dispatch(notificationAdded({
+        titleKey: 'common.api.errors.title',
+        descriptionKey,
+        variant: 'error',
+      }));
+    }
   }
 
   return result;

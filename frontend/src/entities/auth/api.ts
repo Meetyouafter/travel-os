@@ -1,6 +1,6 @@
 import { baseApi } from '@shared/api/baseApi';
 
-import { type AuthResponse,authResponseSchema } from './model';
+import { type AuthResponse,authResponseSchema,type SignupRequest } from './model';
 
 export const api = baseApi.injectEndpoints({
   endpoints: (build) => ({
@@ -12,7 +12,15 @@ export const api = baseApi.injectEndpoints({
       }),
       responseSchema: authResponseSchema,
     }),
+    signup: build.mutation<AuthResponse, SignupRequest>({
+      query: (body) => ({
+        url: '/auth/signup',
+        method: 'POST',
+        body: body,
+      }),
+      responseSchema: authResponseSchema,
+    }),
   }),
 });
 
-export const { useLoginMutation } = api;
+export const { useLoginMutation, useSignupMutation } = api;

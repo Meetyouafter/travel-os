@@ -21,7 +21,6 @@ func (s *Service) Login(
 	ctx context.Context,
 	login string,
 	password string,
-) (Auth, error) {
-	// Password verification and session issuance are not implemented yet.
-	return Auth{}, ErrLoginUnavailable
+) (AccessToken, error) {
+	return AccessToken{}, ErrLoginUnavailable
 }

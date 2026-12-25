@@ -23,8 +23,16 @@ func verifyAccessToken(accessToken string) (shared.Claims, error) {
 		return shared.Claims{}, errors.New("переменная окружения JWT_ISSUER не задана")
 	}
 
-	token, err := jwt.Parse(accessToken,
-		keyFunc(),
+	secret := []byte(os.Getenv("JWT_SECRET"))
+	if len(secret) == 0 {
+		return shared.Claims{}, errors.New("переменная окружения JWT_SECRET не задана")
+	}
+
+	var claims shared.Claims
+	token, err := jwt.ParseWithClaims(
+		accessToken,
+		&claims,
+		keyFunc(secret),
 		jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Name}),
 		jwt.WithIssuer(issuer),
 		jwt.WithExpirationRequired(),
@@ -33,20 +41,9 @@ func verifyAccessToken(accessToken string) (shared.Claims, error) {
 		return shared.Claims{}, fmt.Errorf("parse token failed: %w", err)
 	}
 
-	if !token.Valid {
+	if !token.Valid || claims.UserID == 0 || !claims.Role.IsValid() {
 		return shared.Claims{}, ErrInvalidToken
 	}
 
-	claims, ok := token.Claims.(jwt.MapClaims)
-	if !ok {
-		return shared.Claims{}, ErrInvalidToken
-	}
-
-	userId, _ := claims["userId"].(int64)
-	userRole, _ := claims["role"].(shared.Role)
-
-	return shared.Claims{
-		Role:   userRole,
-		UserID: userId,
-	}, nil
+	return claims, nil
 }

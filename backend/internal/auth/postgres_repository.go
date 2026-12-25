@@ -1,7 +1,6 @@
 package auth
 
 import (
-	"backend/internal/shared"
 	"context"
 	"database/sql"
 )
@@ -14,6 +13,20 @@ func NewPostgresRepository(db *sql.DB) *PostgresRepository {
 	return &PostgresRepository{
 		db: db,
 	}
+}
+
+func (r *PostgresRepository) CreateUser(ctx context.Context, data SignupUserData) (UserCredentials, error) {
+	query := `
+		INSERT INTO users (email, login, password_hash, language)
+		VALUES ($1, $2, $3, $4)
+		RETURNING id, role
+	`
+
+	var creds UserCredentials
+	creds.PasswordHash = data.PasswordHash
+	err := r.db.QueryRowContext(ctx, query, data.Email, data.Login, data.PasswordHash, data.Language).Scan(&creds.ID, &creds.Role)
+
+	return creds, err
 }
 
 func (r *PostgresRepository) CheckIsEmailExists(ctx context.Context, email string) (bool, error) {
@@ -52,27 +65,16 @@ func (r *PostgresRepository) CheckIsLoginExist(ctx context.Context, login string
 	return exists, nil
 }
 
-func (r *PostgresRepository) CreateUser(ctx context.Context, email, login, password_hash string, language shared.Language) error {
-	query := `
-		INSERT INTO users (email, login, password_hash, language)
-		VALUES ($1, $2, $3, $4)
-	`
-
-	_, error := r.db.ExecContext(ctx, query, email, login, password_hash, language)
-	return error
-}
-
-func (r *PostgresRepository) PasswordHashByLogin(ctx context.Context, login string) (string, error) {
+func (r *PostgresRepository) PasswordHashByLogin(ctx context.Context, login string) (UserCredentials, error) {
 	query := `
 		SELECT password_hash
 		FROM users
 		WHERE LOWER(TRIM(login)) = LOWER(TRIM($1)) AND is_active = true
+		RETURNING id, role
 	`
 
-	row := r.db.QueryRowContext(ctx, query, login)
-	var hash string
-	if err := row.Scan(&hash); err != nil {
-		return "", err
-	}
-	return hash, nil
+	var creds UserCredentials
+	err := r.db.QueryRowContext(ctx, query, login).Scan(&creds.ID, &creds.PasswordHash, &creds.Role)
+
+	return creds, err
 }

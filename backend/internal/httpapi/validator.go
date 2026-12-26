@@ -17,7 +17,6 @@ var validate = newValidator()
 func newValidator() *validator.Validate {
 	v := validator.New(validator.WithRequiredStructEnabled())
 
-	// 1. Используем имена полей из тега `json`, чтобы клиент видел "email", а не "Email"
 	v.RegisterTagNameFunc(func(fld reflect.StructField) string {
 		name := strings.SplitN(fld.Tag.Get("json"), ",", 2)[0]
 		if name == "-" {
@@ -28,49 +27,55 @@ func newValidator() *validator.Validate {
 
 	_ = v.RegisterValidation("lang", func(fl validator.FieldLevel) bool {
 		lang, ok := fl.Field().Interface().(shared.Language)
-		if !ok {
-			return false
-		}
-		return lang.IsValid()
+		return ok && lang.IsValid()
 	})
 
 	return v
 }
 
-// DecodeAndValidate читает JSON из запроса и сразу валидирует структуру
-func DecodeAndValidate(r *http.Request, dst any) map[string]string {
+func DecodeAndValidate(w http.ResponseWriter, r *http.Request, dst any) bool {
 	if err := json.NewDecoder(r.Body).Decode(dst); err != nil {
-		return map[string]string{"body": "некорректный формат JSON"}
+		WriteError(w, ErrorCodeInvalidRequestBody, "Некорректный формат JSON", nil)
+		return false
 	}
 
-	if err := validate.Struct(dst); err != nil {
-		var valErrs validator.ValidationErrors
-		if errors.As(err, &valErrs) {
-			fields := make(map[string]string, len(valErrs))
-			for _, fe := range valErrs {
-				fields[fe.Field()] = formatValidationError(fe)
-			}
-			return fields
+	err := validate.Struct(dst)
+	if err == nil {
+		return true
+	}
+
+	var valErrs validator.ValidationErrors
+	if errors.As(err, &valErrs) {
+		details := make([]FieldErrorDetail, 0, len(valErrs))
+		for _, fe := range valErrs {
+			reason, msg := mapFieldError(fe)
+			details = append(details, FieldErrorDetail{
+				Field:   fe.Field(),
+				Reason:  reason,
+				Message: msg,
+			})
 		}
-		return map[string]string{"body": "ошибка валидации запроса"}
+		WriteError(w, ErrorCodeValidationFailed, "Ошибка валидации данных", details)
+		return false
 	}
 
-	return nil
+	WriteError(w, ErrorCodeValidationFailed, "Ошибка валидации данных", nil)
+	return false
 }
 
-func formatValidationError(fe validator.FieldError) string {
+func mapFieldError(fe validator.FieldError) (ErrorReason, string) {
 	switch fe.Tag() {
 	case "required":
-		return "обязательное поле"
+		return ErrorReasonRequired, "Поле обязательно для заполнения"
 	case "email":
-		return "некорректный email"
+		return ErrorReasonInvalidFormat, "Некорректный формат email"
 	case "min":
-		return fmt.Sprintf("минимальная длина: %s", fe.Param())
+		return ErrorReasonIncorrectLength, fmt.Sprintf("Минимальная длина — %s символов", fe.Param())
 	case "max":
-		return fmt.Sprintf("максимальная длина: %s", fe.Param())
+		return ErrorReasonIncorrectLength, fmt.Sprintf("Максимальная длина — %s символов", fe.Param())
 	case "lang":
-		return "неподдерживаемый язык (доступны: ru, en)"
+		return ErrorReasonUnsupported, "Неподдерживаемый язык"
 	default:
-		return "некорректное значение"
+		return ErrorReasonInvalidFormat, "Некорректное значение"
 	}
 }

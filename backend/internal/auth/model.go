@@ -6,20 +6,21 @@ type UserCredentials struct {
 	ID           string
 	PasswordHash string
 	Role         shared.Role
+	IsActive     bool
 }
 
-type LoginUserData struct {
-	Login    string
-	Password string
-}
-
-type SignupUserData struct {
+type CreateUserParams struct {
 	Email        string
-	Login        string
 	PasswordHash string
 	Language     shared.Language
 }
 
-type AccessToken struct {
-	AccessToken string
+type LoginInput struct {
+	Email    string
+	Password string
+}
+
+type AuthTokens struct {
+	AccessToken  string
+	RefreshToken string
 }

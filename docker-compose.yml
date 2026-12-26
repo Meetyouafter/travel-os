@@ -62,7 +62,7 @@ services:
   migrate:
     image: migrate/migrate
     volumes:
-      - ./backend/internal/migrations:/migrations:ro
+      - ./backend/migrations:/migrations:ro
     environment:
       DATABASE_URL: ${DATABASE_URL}
     command:
@@ -95,6 +95,7 @@ services:
           -c "postgresql://$${POSTGRES_USER}:$${POSTGRES_PASSWORD}@db:5432/$${POSTGRES_DB}?sslmode=disable" \
           -s public \
           --useAllTables \
+          --showDescriptions notNull,enumValues,columnComments \
           -e \
           -o /docs/schema.md
 

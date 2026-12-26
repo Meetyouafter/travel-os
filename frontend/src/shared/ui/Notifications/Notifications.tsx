@@ -53,8 +53,8 @@ const NotificationItem = ({
       <button
         aria-label={t('common.closeNotification')}
         className={styles.dismiss}
-        onClick={() => dispatch(notificationRemoved(id))}
         type='button'
+        onClick={() => dispatch(notificationRemoved(id))}
       >
         ×
       </button>

@@ -1,9 +1,9 @@
 import styles from './OceanMountains.module.scss';
 const OceanMountains = () => <svg
-  className={styles.oceanMountains}
-  viewBox='0 0 1300 360'
+  aria-hidden='true'className={styles.oceanMountains}
   preserveAspectRatio='none'
-  aria-hidden='true'
+  viewBox='0 0 1300 360'
+  
 >
   <defs>
     <linearGradient id='ocean-mountain-distance' x2='0' y2='1'>
@@ -63,7 +63,7 @@ const OceanMountains = () => <svg
       fill='#c0bd97'
       opacity='.75'
     />
-    <g fill='none' stroke='#bfc2a1' strokeWidth='1.5' opacity='.45'>
+    <g fill='none' opacity='.45'stroke='#bfc2a1' strokeWidth='1.5' >
       <path
         d='m91 225 33 51 49 14m116-108-13 46-36 33m205-136-10 73-36 44m195-98-14 48 31
           40m170-48-27 53 41 22m-280-28 37 31 22 47'
@@ -82,9 +82,9 @@ const OceanMountains = () => <svg
     <path
       d='M0 350q220-12 400-1t400 2 400 7'
       fill='none'
-      stroke='#e9e1c4'
+      opacity='.5'stroke='#e9e1c4'
       strokeWidth='3'
-      opacity='.5'
+      
     />
   </g>
 </svg>;

@@ -1,10 +1,11 @@
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 
 import { useLoginMutation } from '@entities/auth';
 import { ROUTES } from '@shared/config';
 import Button from '@shared/ui/Button';
+import Input from '@shared/ui/Input';
+import TextLink from '@shared/ui/TextLink';
 
 import styles from './AuthForm.module.scss';
 
@@ -15,47 +16,43 @@ const LoginForm = () => {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    login();
+    const formData = new FormData(event.currentTarget);
+    login({
+      email: String(formData.get('email') ?? ''),
+      password: String(formData.get('password') ?? ''),
+    });
   };
 
   return (
     <>
       <form className={styles.form} onSubmit={handleSubmit}>
-        <label className={styles.field}>
-          <span>{t('login.loginLabel')}</span>
-          <input
-            name='username'
-            type='text'
-            autoComplete='username'
-            placeholder={t('login.loginPlaceholder')}
-            // required
-          />
-        </label>
+        <Input
+          autoComplete='email'
+          label={t('login.emailLabel')}
+          name='email'
+          placeholder={t('login.emailPlaceholder')}
+          required
+          type='email'
+          
+        />
+        <Input
+          autoComplete='current-password'
+          label={t('login.passwordLabel')}
+          name='password'
+          placeholder={t('login.passwordPlaceholder')}
+          type='password'
+        />
 
-        <label className={styles.field}>
-          <span>{t('login.passwordLabel')}</span>
-          <input
-            name='password'
-            type='password'
-            autoComplete='current-password'
-            placeholder={t('login.passwordPlaceholder')}
-            // required
-          />
-        </label>
-
-        <Button className={styles.submitButton} type='submit'>
-          {t('login.submitButton')}
-          <span aria-hidden='true'>↗</span>
-        </Button>
+        <Button
+          text={t('login.submitButton')}
+          type='submit'
+        />
       </form>
 
       <p className={styles.switchPrompt}>
         {t('login.switchPrompt')}
         {' '}
-        <Link className={styles.textLink} to={ROUTES.SIGNUP}>
-          {t('login.switchLink')}
-        </Link>
+        <TextLink text={t('login.switchLink')} to={ROUTES.SIGNUP} />
       </p>
       <span className={styles.demoNote}>{t('login.demoNote')}</span>
     </>

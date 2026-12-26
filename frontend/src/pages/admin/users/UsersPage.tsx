@@ -41,7 +41,7 @@ const UsersPage = () => {
           ))}
         </dl>
 
-        <section className={styles.directory} aria-labelledby='users-directory-title'>
+        <section aria-labelledby='users-directory-title'className={styles.directory} >
           <div className={styles.toolbar}>
             <div>
               <h2 id='users-directory-title'>{t('admin.users.directory')}</h2>
@@ -50,10 +50,11 @@ const UsersPage = () => {
             <label className={styles.search}>
               <span>{t('admin.users.search')}</span>
               <input
-                type='search'
-                placeholder={t('admin.users.searchPlaceholder')}
                 aria-describedby='users-search-hint'
                 disabled
+                placeholder={t('admin.users.searchPlaceholder')}
+                type='search'
+                
               />
               <span className={styles.searchHint} id='users-search-hint'>
                 {t('admin.users.searchHint')}
@@ -62,7 +63,7 @@ const UsersPage = () => {
           </div>
 
           <div className={styles.tableScroll}>
-            <table className={styles.table} aria-labelledby='users-directory-title'>
+            <table aria-labelledby='users-directory-title'className={styles.table} >
               <thead>
                 <tr>
                   <th scope='col'>{t('admin.users.username')}</th>
@@ -85,7 +86,7 @@ const UsersPage = () => {
                   <tr>
                     <td colSpan={4}>
                       <div className={styles.empty}>
-                        <span className={styles.emptyIcon} aria-hidden='true'>↗</span>
+                        <span aria-hidden='true'className={styles.emptyIcon} >↗</span>
                         <h3>{t('admin.users.emptyTitle')}</h3>
                         <p>
                           {t('admin.users.emptyDescription')}

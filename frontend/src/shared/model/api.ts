@@ -1,8 +1,8 @@
-import type { ApiErrorCode } from '@shared/config';
+import type { ErrorCode } from '@shared/config';
 
 export interface ErrorResponse {
   error: {
-    code: ApiErrorCode;
+    code: ErrorCode;
     details?: unknown;
   };
 }

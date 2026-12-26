@@ -144,6 +144,90 @@ const fsdBoundaries = {
   },
 };
 
+const jsxPropOrder = {
+  rules: {
+    order: {
+      meta: {
+        type: 'layout',
+        fixable: 'code',
+        docs: { description: 'Order JSX props by their semantic prefix' },
+        schema: [],
+        messages: {
+          order: 'Sort props alphabetically within regular, has*, is*, on*, and handle* groups.',
+        },
+      },
+      create(context) {
+        const getRank = (name) => {
+          if (name.startsWith('has')) return 1;
+          if (name.startsWith('is')) return 2;
+          if (name.startsWith('on')) return 3;
+          if (name.startsWith('handle')) return 4;
+          return 0;
+        };
+
+        return {
+          JSXOpeningElement(node) {
+            let previousRank = 0;
+            let previousName = '';
+            let isOutOfOrder = false;
+
+            for (const attribute of node.attributes) {
+              if (attribute.type !== 'JSXAttribute' || attribute.name.type !== 'JSXIdentifier') {
+                continue;
+              }
+
+              const rank = getRank(attribute.name.name);
+              const name = attribute.name.name.toLowerCase();
+              if (rank < previousRank || (rank === previousRank && name < previousName)) {
+                isOutOfOrder = true;
+                break;
+              }
+
+              previousRank = rank;
+              previousName = name;
+            }
+
+            if (isOutOfOrder) {
+              context.report({
+                node,
+                messageId: 'order',
+                fix(fixer) {
+                  const attributes = node.attributes.filter(
+                    attribute => attribute.type === 'JSXAttribute',
+                  );
+                  const source = context.sourceCode;
+                  const first = attributes[0];
+                  const last = attributes.at(-1);
+                  const text = source.text;
+                  const prefix = text.slice(node.range[0], first.range[0]);
+                  const suffix = text.slice(last.range[1], node.range[1]);
+                  const sorted = [...attributes].sort((left, right) => {
+                    const leftName = left.name.name;
+                    const rightName = right.name.name;
+                    const rankDifference = getRank(leftName) - getRank(rightName);
+                    return rankDifference || leftName.toLowerCase().localeCompare(
+                      rightName.toLowerCase(),
+                    );
+                  });
+                  const blocks = new Map(attributes.map((attribute, index) => {
+                    const end = attributes[index + 1]?.range[0] ?? last.range[1];
+                    return [attribute, text.slice(attribute.range[0], end)];
+                  }));
+
+                  return fixer.replaceTextRange(
+                    [node.range[0], node.range[1]],
+                    prefix + sorted.map(attribute => blocks.get(attribute)).join('') + suffix,
+                  );
+                },
+              });
+            }
+          },
+        };
+      },
+    },
+  },
+};
+
 export default defineConfig([
   globalIgnores(['dist']),
   {
@@ -152,6 +236,7 @@ export default defineConfig([
       '@stylistic': stylistic,
       'simple-import-sort': simpleImportSort,
       fsd: fsdBoundaries,
+      'jsx-prop-order': jsxPropOrder,
     },
     rules: {
       'arrow-body-style': ['error', 'as-needed'],
@@ -169,12 +254,13 @@ export default defineConfig([
           ['^node:'],
           ['^(?!@(?:app|pages|widgets|features|entities|shared)(?:/|$))@?\\w'],
           ['^@(?:app|pages|widgets|features|entities|shared)(?:/|$)'],
-          ['^.+\\.(?:css|s[ac]ss|less|styl)(?:\\?.*)?\\u0000?$'],
           ['^\\.'],
+          ['^.+\\.(?:css|s[ac]ss|less|styl)(?:\\?.*)?\\u0000?$'],
         ],
       }],
       'simple-import-sort/exports': 'error',
       'fsd/boundaries': 'error',
+      'jsx-prop-order/order': 'error',
     },
   },
   {

@@ -55,7 +55,7 @@ const UserPage = () => {
           </div>
           <span className={styles.preview}>{t('user.preview')}</span>
         </div>
-        <section className={styles.card} aria-labelledby='user-profile-title'>
+        <section aria-labelledby='user-profile-title'className={styles.card} >
           <div className={styles.cardHeader}>
             <h2 id='user-profile-title'>{t('user.profile')}</h2>
             <p>{t('user.summary')}</p>
@@ -63,9 +63,13 @@ const UserPage = () => {
           {isRequestError ? (
             <div className={styles.message} role='alert'>
               <p>{t(isNotFound ? 'user.notFound' : 'user.error')}</p>
-              <Button type='button' onClick={() => refetch()} disabled={isFetching}>
-                {t(isFetching ? 'user.loading' : 'serviceError.retry')}
-              </Button>
+              <Button
+                disabled={isFetching}
+                text={t(isFetching ? 'user.loading' : 'serviceError.retry')}
+                type='button'
+                isLoading={isFetching}
+                onClick={() => refetch()}
+              />
             </div>
           ) : user ? (
             <dl className={styles.fields}>

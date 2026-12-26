@@ -18,7 +18,7 @@ const AuthLayout = () => {
           <Logo />
         </header>
 
-        <section className={styles.authPanel} aria-labelledby='auth-form-title'>
+        <section aria-labelledby='auth-form-title'className={styles.authPanel} >
           <div className={styles.panelIntro}>
             <h1 id='auth-form-title'>{t(`${translation}.title`)}</h1>
             <p>{t(`${translation}.description`)}</p>

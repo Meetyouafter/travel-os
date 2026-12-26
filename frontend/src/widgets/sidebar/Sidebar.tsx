@@ -39,8 +39,8 @@ const accountPages = [
 ] as const;
 
 const NavigationIcon = ({ name }: { name: keyof typeof icons }) => (
-  <svg width='20' height='20' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
-    <path d={icons[name]} stroke='currentColor' strokeWidth='1.5' strokeLinecap='round' />
+  <svg aria-hidden='true'fill='none' height='20' viewBox='0 0 24 24' width='20' >
+    <path d={icons[name]} stroke='currentColor' strokeLinecap='round'strokeWidth='1.5'  />
   </svg>
 );
 
@@ -54,34 +54,35 @@ const Sidebar = () => {
       <div className={styles.brand}>
         <Logo />
         <button
+          aria-controls='application-navigation'
+          aria-expanded={isOpen}
+          aria-label={t(isOpen ? 'navigation.close' : 'navigation.open')}
           className={styles.toggle}
           type='button'
-          aria-expanded={isOpen}
-          aria-controls='application-navigation'
-          aria-label={t(isOpen ? 'navigation.close' : 'navigation.open')}
           onClick={() => setIsOpen(open => !open)}
         >
-          <svg width='22' height='22' viewBox='0 0 24 24' aria-hidden='true'>
+          <svg aria-hidden='true'height='22' viewBox='0 0 24 24' width='22' >
             <path
               d={isOpen ? 'm6 6 12 12M6 18 18 6' : 'M4 6h16M4 12h16M4 18h16'}
               fill='none'
               stroke='currentColor'
-              strokeWidth='1.5'
-              strokeLinecap='round'
+              strokeLinecap='round'strokeWidth='1.5'
+              
             />
           </svg>
         </button>
       </div>
       <nav
-        id='application-navigation'
-        className={cns(styles.navigation, { [styles.open]: isOpen })}
         aria-label={t('navigation.label')}
+        className={cns(styles.navigation, { [styles.open]: isOpen })}
+        id='application-navigation'
+        
       >
         <NavLink
-          to={ROUTES.HOME}
-          end
-          onClick={closeMenu}
           className={({ isActive }) => cns(styles.link, { [styles.active]: isActive })}
+          end
+          to={ROUTES.HOME}
+          onClick={closeMenu}
         >
           <NavigationIcon name='home' />
           {t('navigation.home')}
@@ -92,9 +93,9 @@ const Sidebar = () => {
             {travelPages.map(page => (
               <li key={page.key}>
                 <NavLink
+                  className={({ isActive }) => cns(styles.link, { [styles.active]: isActive })}
                   to={page.to}
                   onClick={closeMenu}
-                  className={({ isActive }) => cns(styles.link, { [styles.active]: isActive })}
                 >
                   <NavigationIcon name={page.key} />
                   {t(`navigation.${page.key}`)}
@@ -109,9 +110,9 @@ const Sidebar = () => {
             {accountPages.map(page => (
               <li key={page.key}>
                 <NavLink
+                  className={({ isActive }) => cns(styles.link, { [styles.active]: isActive })}
                   to={page.to}
                   onClick={closeMenu}
-                  className={({ isActive }) => cns(styles.link, { [styles.active]: isActive })}
                 >
                   <NavigationIcon name={page.key} />
                   {t(`navigation.${page.key}`)}

@@ -1,80 +1,68 @@
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 
 import { useSignupMutation } from '@entities/auth/api';
 import { ROUTES } from '@shared/config';
 import Button from '@shared/ui/Button';
+import Input from '@shared/ui/Input';
+import TextLink from '@shared/ui/TextLink';
 
 import styles from './AuthForm.module.scss';
 
 const SignupForm = () => {
   const { t } = useTranslation();
 
-  const [ signup, { isLoading, error } ] = useSignupMutation();
-
-  console.log(error);
+  const [ signup, { isLoading } ] = useSignupMutation();
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
     signup({
-      email: '12wadddd3@mai44l.ru',
-      login: '12aaaaaaaaaa55aaaa',
-      password: '12awdawdawd3',
+      email: String(formData.get('email') ?? ''),
+      password: String(formData.get('password') ?? ''),
       language: 'ru',
     });
   };
 
   return (
     <>
-      <form noValidate className={styles.form} onSubmit={handleSubmit}>
-        <label className={styles.field}>
-          <span>{t('register.loginLabel')}</span>
-          <input
-            name='username'
-            type='text'
-            autoComplete='username'
-            placeholder={t('register.loginPlaceholder')}
-            required
-          />
-        </label>
-
-        <label className={styles.field}>
-          <span>{t('register.passwordLabel')}</span>
-          <input
-            name='password'
-            type='password'
-            autoComplete='new-password'
-            placeholder={t('register.passwordPlaceholder')}
-            required
-          />
-        </label>
-
-        <label className={styles.field}>
-          <span>{t('register.confirmPasswordLabel')}</span>
-          <input
-            name='confirmPassword'
-            type='password'
-            autoComplete='new-password'
-            placeholder={t('register.confirmPasswordPlaceholder')}
-            required
-          />
-        </label>
+      <form className={styles.form} noValidate onSubmit={handleSubmit}>
+        <Input
+          autoComplete='email'
+          label={t('register.emailLabel')}
+          name='email'
+          placeholder={t('register.emailPlaceholder')}
+          required
+          type='email'
+        />
+        <Input
+          autoComplete='new-password'
+          label={t('register.passwordLabel')}
+          name='password'
+          placeholder={t('register.passwordPlaceholder')}
+          required
+          type='password'
+        />
+        <Input
+          autoComplete='new-password'
+          label={t('register.confirmPasswordLabel')}
+          name='confirmPassword'
+          placeholder={t('register.confirmPasswordPlaceholder')}
+          required
+          type='password'
+        />
 
         <Button
-          className={styles.submitButton}
+          text={t('register.submitButton')}
           type='submit'
           isLoading={isLoading}
-          text={t('register.submitButton')}
         />
       </form>
 
       <p className={styles.switchPrompt}>
         {t('register.switchPrompt')}
         {' '}
-        <Link className={styles.textLink} to={ROUTES.LOGIN}>
-          {t('register.switchLink')}
-        </Link>
+        <TextLink text={t('register.switchLink')} to={ROUTES.LOGIN} />
       </p>
       <span className={styles.demoNote}>{t('register.demoNote')}</span>
     </>

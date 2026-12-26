@@ -19,13 +19,13 @@ const BoardingPass = () => {
           <div className={styles.route}>
             <div className={styles.stop}>
               <span className={styles.label}>{t('notFound.from')}</span>
-              <strong className={styles.airport} aria-hidden='true'>TOS</strong>
+              <strong aria-hidden='true'className={styles.airport} >TOS</strong>
               <span className={styles.place}>{t('notFound.fromName')}</span>
             </div>
-            <span className={styles.flightPath} aria-hidden='true'><span>✈</span></span>
+            <span aria-hidden='true'className={styles.flightPath} ><span>✈</span></span>
             <div className={styles.stop}>
               <span className={styles.label}>{t('notFound.to')}</span>
-              <strong className={styles.airport} aria-hidden='true'>???</strong>
+              <strong aria-hidden='true'className={styles.airport} >???</strong>
               <span className={styles.place}>{t('notFound.toName')}</span>
             </div>
           </div>
@@ -41,7 +41,7 @@ const BoardingPass = () => {
 
         <div className={styles.stub}>
           <span className={styles.code}>404</span>
-          <span className={styles.barcode} aria-hidden='true' />
+          <span aria-hidden='true'className={styles.barcode}  />
         </div>
       </div>
     </div>

@@ -6,7 +6,7 @@ const DepartureBoard = () => {
   const { t } = useTranslation();
 
   return (
-    <div className={styles.board} aria-hidden='true'>
+    <div aria-hidden='true'className={styles.board} >
       <div className={styles.heading}>
         <span className={styles.icon}>✈</span>
         {t('serviceError.departures')}

@@ -34,7 +34,6 @@
     "enableLight": "Включить светлую тему"
   },
   "loader": {
-    "pauseAnimation": "Пауза анимации",
     "eyebrow": "Можно никуда не спешить",
     "title": "Ловите<br/><em>попутный ветер</em>",
     "description": "Ваш следующий берег уже ближе",
@@ -65,8 +64,8 @@
   "login": {
     "title": "С возвращением",
     "description": "Войдите, чтобы продолжить планировать поездки",
-    "loginLabel": "Логин",
-    "loginPlaceholder": "Ваш логин",
+    "emailLabel": "Электронная почта",
+    "emailPlaceholder": "name@example.com",
     "passwordLabel": "Пароль",
     "passwordPlaceholder": "Введите пароль",
     "submitButton": "Войти",
@@ -77,8 +76,8 @@
   "register": {
     "title": "Начнём путешествие",
     "description": "Создайте аккаунт и соберите все планы в одном месте",
-    "loginLabel": "Логин",
-    "loginPlaceholder": "Придумайте логин",
+    "emailLabel": "Электронная почта",
+    "emailPlaceholder": "name@example.com",
     "passwordLabel": "Пароль",
     "passwordPlaceholder": "Придумайте пароль",
     "confirmPasswordLabel": "Повторите пароль",

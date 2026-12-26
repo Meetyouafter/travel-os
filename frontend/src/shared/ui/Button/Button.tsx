@@ -4,9 +4,9 @@ import type { ComponentProps } from 'react';
 import styles from './Button.module.scss';
 
 type ButtonProps = ComponentProps<'button'> & {
-  isLoading?: boolean
+  isLoading?: boolean;
   variant?: 'primary' | 'secondary';
-  text: string
+  text: string;
 };
 
 const Button = ({
@@ -15,16 +15,19 @@ const Button = ({
   type = 'button',
   variant = 'primary',
   className,
+  disabled,
   ...props
 }: ButtonProps) => (
   <button
     {...props}
-    disabled={isLoading}
-    type={type}
+    aria-busy={isLoading || undefined}
     className={cns(styles.button, styles[variant], className)}
+    disabled={isLoading || disabled}
+    type={type}
+    
   >
-    {/* TODO */}
-    {isLoading ? 'load' : text}
+    {isLoading ? <span aria-label='Loading'className={styles.spinner}  /> : null}
+    {text}
   </button>
 );
 

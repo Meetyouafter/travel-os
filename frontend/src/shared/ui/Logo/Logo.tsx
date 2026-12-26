@@ -9,13 +9,13 @@ const Logo = () => {
   const { t } = useTranslation();
 
   return (
-    <NavLink to={ROUTES.HOME} className={styles.logo} aria-label={t('brand.homeLink')}>
+    <NavLink aria-label={t('brand.homeLink')}className={styles.logo} to={ROUTES.HOME} >
       <img
-        className={styles.image}
+        alt=''className={styles.image}
+        height={30}
         src='/logo/logo.svg'
         width={195}
-        height={30}
-        alt=''
+        
       />
     </NavLink>
   );

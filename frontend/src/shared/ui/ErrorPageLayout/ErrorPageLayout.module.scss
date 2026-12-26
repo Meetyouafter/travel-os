@@ -23,7 +23,6 @@
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   align-items: center;
   gap: clamp(28px, 4vw, 68px);
-  box-sizing: border-box;
   width: min(100%, 1500px);
   padding: clamp(24px, 5dvh, 60px) clamp(20px, 5vw, 72px);
 }

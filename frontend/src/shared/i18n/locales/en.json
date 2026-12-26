@@ -65,8 +65,8 @@
   "login": {
     "title": "Welcome back",
     "description": "Sign in to keep planning your trips",
-    "loginLabel": "Username",
-    "loginPlaceholder": "Your username",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@example.com",
     "passwordLabel": "Password",
     "passwordPlaceholder": "Enter your password",
     "submitButton": "Sign in",
@@ -77,8 +77,8 @@
   "register": {
     "title": "Start your journey",
     "description": "Create an account and keep all your plans in one place",
-    "loginLabel": "Username",
-    "loginPlaceholder": "Choose a username",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@example.com",
     "passwordLabel": "Password",
     "passwordPlaceholder": "Choose a password",
     "confirmPasswordLabel": "Repeat password",
